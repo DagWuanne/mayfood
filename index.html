@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -20,11 +20,20 @@
     --text-muted: #888880;
     --radius:     8px;
     --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+
+    /* ===================== SEASONAL & DECOR TOKENS ===================== */
+    --dq-lantern-top: 68px;
+    --dq-lantern-side: 18px;
+    --dq-lantern-scale: 1;
+    --dq-lantern-swing-duration: 4.6s;
+    --dq-leaves-z: 740;
+    --dq-tet-z: 745;
+    --dq-lantern-z: 860;
   }
 
   /* ===================== RESET ===================== */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; font-size: 16px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; font-size: 16px; }
   body {
     background: var(--black);
     color: var(--text);
@@ -32,6 +41,8 @@
     font-weight: 400;
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     animation: pageFadeIn 0.8s ease both;
   }
   @keyframes pageFadeIn {
@@ -40,6 +51,9 @@
   }
   img { display: block; max-width: 100%; }
   a { text-decoration: none; color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; border-radius: 4px; }
+  button, .btn, .menu-tab, .fab { -webkit-tap-highlight-color: transparent; }
+  .btn:active, .menu-tab:active, .fab:active { transform: scale(0.97); }
 
   /* ===================== SCROLLBAR ===================== */
   ::-webkit-scrollbar { width: 6px; }
@@ -85,8 +99,11 @@
     transform: scaleX(0); transform-origin: left;
     transition: transform var(--transition);
   }
-  .nav-links a:hover { color: var(--gold); }
-  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--gold); }
+  .nav-links a:hover::after,
+  .nav-links a.active::after { transform: scaleX(1); }
+
   .hamburger {
     display: none; flex-direction: column;
     gap: 5px; cursor: pointer; padding: 4px;
@@ -99,6 +116,7 @@
   .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
   .hamburger.open span:nth-child(2) { opacity: 0; }
   .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
   .mobile-menu {
     display: none; position: fixed;
     top: 68px; left: 0; right: 0;
@@ -120,15 +138,13 @@
   }
   .mobile-menu ul li a:hover { color: var(--gold); }
 
-  /* ===================== GOLD LINE ===================== */
+  /* ===================== GOLD LINE & SECTION LABEL ===================== */
   .gold-line {
     width: 56px; height: 2px;
     background: linear-gradient(90deg, var(--gold), var(--gold-light));
     margin: 1rem 0;
   }
   .gold-line.center { margin: 1rem auto; }
-
-  /* ===================== SECTION LABEL ===================== */
   .section-eyebrow {
     font-size: 0.7rem; font-weight: 600;
     letter-spacing: 4px; text-transform: uppercase;
@@ -164,13 +180,12 @@
     filter: brightness(0.32);
     transform: scale(1.03);
     transition: transform 9s ease, filter 0.5s ease;
-    display: block;
+    will-change: transform;
   }
   #hero:hover .hero-img-wrap img {
     transform: scale(1);
     filter: brightness(0.38);
   }
-  .hero-bg { display: none; }
   .hero-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(180deg,
@@ -285,9 +300,7 @@
     display: grid; grid-template-columns: 1fr 1fr;
     gap: 4rem; align-items: center;
   }
-  .about-img-wrap {
-    position: relative;
-  }
+  .about-img-wrap { position: relative; }
   .about-img-wrap::before {
     content: '';
     position: absolute; top: -14px; left: -14px;
@@ -383,27 +396,17 @@
   .menu-search-info.show { display: block; }
   .menu-search-info strong { color: var(--gold); }
   .menu-item.search-hidden { display: none !important; }
-  .menu-item.search-match-tag {
-    font-size: 0.62rem; font-weight: 600;
-    letter-spacing: 1px; text-transform: uppercase;
-    color: var(--gold-dim); margin-top: 2px;
-  }
+
   /* ===================== MENU TABS (HORIZONTAL SWIPE) ===================== */
   .menu-toggle-wrap {
     margin: 2.5rem -5% 2rem;
     position: sticky;
     top: 68px;
     z-index: 80;
-    background: var(--black);
+    background: linear-gradient(180deg, var(--black) 75%, rgba(10,10,10,0));
     padding: 0.9rem 0 0.9rem;
   }
-  #navbar.scrolled ~ * .menu-toggle-wrap,
-  .menu-toggle-wrap {
-    background: linear-gradient(180deg, var(--black) 75%, rgba(10,10,10,0));
-  }
-  .menu-tabs-panel {
-    overflow: hidden;
-  }
+  .menu-tabs-panel { overflow: hidden; }
   .menu-tabs {
     display: flex; gap: 0.6rem;
     flex-wrap: nowrap;
@@ -425,7 +428,7 @@
     white-space: nowrap;
     cursor: pointer; border: 1px solid rgba(201,168,76,0.25);
     background: var(--surface2); color: var(--text-muted);
-    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   }
   .menu-tab.active {
     background: var(--gold); color: var(--black);
@@ -448,7 +451,7 @@
   }
   .menu-panel { display: grid; }
 
-  /* ===================== MENU PAGES (SWIPE NHÓM MÓN NHƯ LẬT TRANG) ===================== */
+  /* ===================== MENU PAGES ===================== */
   .menu-pages-viewport {
     overflow-x: auto;
     overflow-y: hidden;
@@ -469,7 +472,7 @@
     scroll-snap-stop: always;
     padding: 2px 4px 1rem 2px;
   }
-  /* Chế độ tìm kiếm: bỏ lật trang, xếp toàn bộ nhóm món theo chiều dọc */
+  .menu-page.search-empty { display: none; }
   .menu-pages-viewport.search-mode {
     overflow-x: visible;
     scroll-snap-type: none;
@@ -479,6 +482,7 @@
     flex: 1 1 100%;
     max-height: none;
     overflow-y: visible;
+    padding: 0;
   }
   .menu-grid {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -489,13 +493,22 @@
     overflow: hidden;
   }
   .menu-item {
+    position: relative;
     background: var(--surface);
     padding: 1rem 1.4rem;
     display: flex; align-items: center; justify-content: space-between;
     gap: 1rem;
     transition: background var(--transition);
   }
+  .menu-item::before {
+    content: '';
+    position: absolute; left: 0; top: 22%; bottom: 22%;
+    width: 2px; background: var(--gold);
+    transform: scaleY(0);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
   .menu-item:hover { background: var(--surface2); }
+  .menu-item:hover::before { transform: scaleY(1); }
   .menu-item-info { flex: 1; }
   .menu-item-name {
     font-weight: 600; font-size: 0.9rem;
@@ -508,6 +521,7 @@
     font-family: 'Playfair Display', serif;
     font-size: 0.95rem; font-weight: 700;
     color: var(--gold); white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   /* ===================== MAP (rv) ===================== */
@@ -521,54 +535,73 @@
   .trong { text-align: center; margin-top: 1rem; }
   .trong a { color: var(--gold); font-weight: 700; text-decoration: underline; }
 
-  /* ===================== GALLERY ===================== */
+  /* ===================== GALLERY & MARQUEE ===================== */
   #gallery { background: var(--surface); }
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: auto;
-    gap: 10px;
-    margin-top: 2.5rem;
+  .marquee-wrap {
+    overflow: hidden;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 6px 0;
+    cursor: pointer;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
-  .gallery-item {
-    position: relative; overflow: hidden;
-    border-radius: 6px; cursor: pointer;
-    aspect-ratio: 4/3;
-    background: var(--surface2);
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    animation: marqueeScroll 40s linear infinite;
   }
-  .gallery-item:first-child { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: auto; }
-  .gallery-item:nth-child(7) { grid-column: 3 / 5; aspect-ratio: auto; }
-  .gallery-item img {
+  .marquee-track.paused { animation-play-state: paused; }
+  @keyframes marqueeScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .mq-item {
+    flex: 0 0 auto;
+    width: 280px;
+    height: 210px;
+    margin-right: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid rgba(201,168,76,0.15);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .mq-item.touch-active {
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(201,168,76,0.35);
+  }
+  .mq-item img {
     width: 100%; height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.4s ease;
+    display: block;
   }
-  .gallery-item:hover img { transform: scale(1.07); }
-  .gallery-overlay {
-    position: absolute; inset: 0;
-    background: rgba(10,10,10,0.55);
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0; transition: opacity var(--transition);
-  }
-  .gallery-item:hover .gallery-overlay { opacity: 1; }
-  .gallery-overlay-icon {
-    width: 48px; height: 48px; border-radius: 50%;
-    background: rgba(201,168,76,0.9);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; color: var(--black);
-  }
+  .mq-item:hover img { transform: scale(1.08); }
+
   /* Lightbox */
   #lightbox {
-    display: none; position: fixed; inset: 0; z-index: 9999;
+    display: flex;
+    position: fixed; inset: 0; z-index: 9999;
     background: rgba(0,0,0,0.95);
     align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
   }
-  #lightbox.open { display: flex; }
+  #lightbox.open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+  }
   #lightbox img {
     max-width: 90vw; max-height: 88vh;
     border-radius: var(--radius);
     box-shadow: 0 0 80px rgba(201,168,76,0.2);
+    transform: scale(0.94);
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
   }
+  #lightbox.open img { transform: scale(1); }
   #lightbox-close {
     position: absolute; top: 1.5rem; right: 1.5rem;
     width: 42px; height: 42px; border-radius: 50%;
@@ -581,9 +614,7 @@
 
   /* ===================== BOOKING ===================== */
   #booking { background: var(--black); }
-  .booking-wrap {
-    max-width: 680px; margin: 0 auto;
-  }
+  .booking-wrap { max-width: 680px; margin: 0 auto; }
   .booking-form {
     background: var(--surface);
     border: 1px solid rgba(201,168,76,0.15);
@@ -591,6 +622,16 @@
     padding: 2.5rem;
     margin-top: 2.5rem;
   }
+  .zalo-badge {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(0,104,255,0.1);
+    border: 1px solid rgba(0,104,255,0.3);
+    border-radius: var(--radius);
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem; color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .zalo-badge svg { flex: none; }
   .form-row {
     display: grid; grid-template-columns: 1fr 1fr;
     gap: 1rem; margin-bottom: 1rem;
@@ -613,13 +654,24 @@
     font-family: inherit; font-size: 0.9rem;
     color: var(--text);
     outline: none;
-    transition: border-color var(--transition);
+    transition: border-color var(--transition), box-shadow var(--transition);
     appearance: none;
   }
-  .form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  .form-group select option:disabled { color: #555; }
   .form-group input:focus,
   .form-group select:focus,
   .form-group textarea:focus { border-color: var(--gold); }
+  .form-group input.err,
+  .form-group select.err {
+    border-color: #e5594f;
+    box-shadow: 0 0 0 3px rgba(229,89,79,0.15);
+  }
   .form-group input::placeholder,
   .form-group textarea::placeholder { color: rgba(136,136,128,0.5); }
   .form-group textarea { resize: vertical; min-height: 90px; }
@@ -638,6 +690,7 @@
     font-weight: 500;
     margin-top: 1rem;
     text-align: center;
+    animation: dqFadeSlideIn 0.45s ease both;
   }
 
   /* ===================== SEATING PICKER ===================== */
@@ -710,9 +763,7 @@
   .tag-river { background: rgba(0,160,220,0.15); color: #5BC8E8; }
   .tag-large { background: rgba(201,168,76,0.15); color: var(--gold); }
   .tag-special { background: rgba(80,200,120,0.15); color: #6FD49A; }
-  .choi-undecided {
-    margin-top: 0.5rem;
-  }
+  .choi-undecided { margin-top: 0.5rem; }
   .choi-undecided input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
   .choi-undecided label {
     display: inline-flex; align-items: center; gap: 8px;
@@ -745,18 +796,13 @@
     border-color: rgba(201,168,76,0.4);
     transform: translateY(-4px);
   }
-  .contact-icon {
-    font-size: 2rem; margin-bottom: 0.8rem;
-  }
+  .contact-icon { font-size: 2rem; margin-bottom: 0.8rem; }
   .contact-label {
     font-size: 0.72rem; font-weight: 600;
     letter-spacing: 2px; text-transform: uppercase;
     color: var(--text-muted); margin-bottom: 0.4rem;
   }
-  .contact-value {
-    font-size: 1rem; font-weight: 600;
-    color: var(--gold);
-  }
+  .contact-value { font-size: 1rem; font-weight: 600; color: var(--gold); }
 
   /* ===================== FOOTER ===================== */
   footer {
@@ -797,7 +843,6 @@
   .fab:hover { transform: scale(1.12); }
   .fab-phone { background: linear-gradient(135deg, #C9A84C, #E8C96B); color: var(--black); }
   .fab-zalo { background: #0068FF; color: #fff; }
-  .fab-messenger { background: linear-gradient(135deg, #0084FF, #44BEC7); color: #fff; }
   .fab-label {
     position: absolute; right: 62px;
     background: rgba(10,10,10,0.9);
@@ -813,28 +858,283 @@
   /* ===================== SCROLL REVEAL ===================== */
   .reveal {
     opacity: 0; transform: translateY(28px);
-    transition: opacity 0.65s ease, transform 0.65s ease;
+    transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    will-change: opacity, transform;
   }
-  .reveal.visible { opacity: 1; transform: none; }
+  .reveal.visible { opacity: 1; transform: none; will-change: auto; }
   .reveal-delay-1 { transition-delay: 0.1s; }
   .reveal-delay-2 { transition-delay: 0.2s; }
   .reveal-delay-3 { transition-delay: 0.3s; }
 
-  /* ===================== RESPONSIVE ===================== */
+  /* ===================== 1. TWO TRADITIONAL RED LANTERNS ===================== */
+  .dq-lantern-pair {
+    display: none;
+    position: fixed;
+    top: var(--dq-lantern-top);
+    left: 0;
+    right: 0;
+    z-index: var(--dq-lantern-z);
+    pointer-events: none;
+  }
+  body.dq-lanterns-enabled .dq-lantern-pair { display: block; }
+  .dq-lantern-anchor {
+    position: fixed;
+    top: var(--dq-lantern-top);
+    z-index: var(--dq-lantern-z);
+    pointer-events: none;
+    transform-origin: top center;
+    transform: scale(var(--dq-lantern-scale));
+  }
+  .dq-lantern-anchor--left {
+    left: var(--dq-lantern-side);
+    animation: dqLanternSwingLeft var(--dq-lantern-swing-duration) ease-in-out infinite;
+  }
+  .dq-lantern-anchor--right {
+    right: var(--dq-lantern-side);
+    animation: dqLanternSwingRight calc(var(--dq-lantern-swing-duration) * 1.12) ease-in-out -1.4s infinite;
+  }
+  @keyframes dqLanternSwingLeft {
+    0%, 100% { transform: scale(var(--dq-lantern-scale)) rotate(-3.5deg); }
+    50%      { transform: scale(var(--dq-lantern-scale)) rotate(3.8deg); }
+  }
+  @keyframes dqLanternSwingRight {
+    0%, 100% { transform: scale(var(--dq-lantern-scale)) rotate(3.4deg); }
+    50%      { transform: scale(var(--dq-lantern-scale)) rotate(-3.9deg); }
+  }
+  .dq-lantern-cord {
+    width: 2px; height: 18px; margin: 0 auto;
+    background: linear-gradient(to bottom, var(--gold-light), var(--gold));
+    box-shadow: 0 0 6px rgba(232, 201, 107, 0.45);
+  }
+  .dq-lantern-cap-top {
+    width: 34px; height: 9px; margin: 0 auto -2px;
+    border-radius: 5px 5px 2px 2px;
+    background: linear-gradient(90deg, #8b5e14, var(--gold-light), #9c6b19);
+    border: 1px solid rgba(255, 224, 130, 0.75);
+    position: relative; z-index: 2;
+  }
+  .dq-lantern-body {
+    width: 66px; height: 58px; margin: 0 auto;
+    border-radius: 28px; position: relative;
+    background: radial-gradient(circle at 35% 30%, #ff5a36 0%, #c81d11 58%, #7d0c06 100%);
+    border: 2px solid var(--gold-light);
+    box-shadow:
+      inset 0 0 14px rgba(255, 210, 95, 0.45),
+      0 0 18px rgba(232, 165, 45, 0.35),
+      0 6px 14px rgba(0, 0, 0, 0.55);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    animation: dqLanternGlow 3.2s ease-in-out infinite;
+  }
+  .dq-lantern-body::before,
+  .dq-lantern-body::after {
+    content: ''; position: absolute; top: -2px; bottom: -2px;
+    border-radius: 50%; border: 1.25px solid rgba(232, 201, 107, 0.55);
+    pointer-events: none;
+  }
+  .dq-lantern-body::before { left: 11px; right: 11px; }
+  .dq-lantern-body::after { left: 22px; right: 22px; }
+  @keyframes dqLanternGlow {
+    0%, 100% {
+      box-shadow:
+        inset 0 0 14px rgba(255, 210, 95, 0.45),
+        0 0 16px rgba(232, 165, 45, 0.32),
+        0 6px 14px rgba(0, 0, 0, 0.55);
+    }
+    50% {
+      box-shadow:
+        inset 0 0 20px rgba(255, 232, 140, 0.72),
+        0 0 26px rgba(232, 201, 107, 0.58),
+        0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+  }
+  .dq-lantern-char {
+    position: relative; z-index: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 900; line-height: 1;
+    color: #ffe89e;
+    text-shadow: 0 1px 4px rgba(60, 0, 0, 0.9), 0 0 8px rgba(232, 201, 107, 0.65);
+  }
+  .dq-lantern-cap-bottom {
+    width: 32px; height: 8px; margin: -2px auto 0;
+    border-radius: 2px 2px 5px 5px;
+    background: linear-gradient(90deg, #8b5e14, var(--gold-light), #9c6b19);
+    border: 1px solid rgba(255, 224, 130, 0.75);
+    position: relative; z-index: 2;
+  }
+  .dq-lantern-tassel {
+    width: 4px; height: 24px; margin: 0 auto;
+    background: linear-gradient(to bottom, var(--gold-light), #c42416);
+    border-radius: 0 0 3px 3px; position: relative;
+  }
+  .dq-lantern-tassel::after {
+    content: ''; position: absolute; bottom: -5px; left: 50%;
+    transform: translateX(-50%);
+    width: 10px; height: 7px; border-radius: 0 0 5px 5px;
+    background: linear-gradient(to bottom, #d62818, #8c1208);
+    border: 1px solid rgba(232, 201, 107, 0.6);
+  }
+
+  /* ===================== 2. FALLING LEAVES & 3. TET SYMBOLS ===================== */
+  #dq-leaves-layer,
+  #dq-tet-layer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    contain: strict;
+  }
+  #dq-leaves-layer { z-index: var(--dq-leaves-z); }
+  #dq-tet-layer { z-index: var(--dq-tet-z); }
+  body.dq-leaves-enabled #dq-leaves-layer { display: block; }
+  body.dq-tet-enabled #dq-tet-layer { display: block; }
+
+  .dq-leaf-item,
+  .dq-tet-item {
+    position: absolute;
+    top: -36px;
+    left: 0;
+    line-height: 1;
+    will-change: transform;
+    user-select: none;
+  }
+  .dq-leaf-item {
+    animation-name: dqLeafFall, dqLeafSway;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+  }
+  .dq-tet-item {
+    animation-name: dqTetFall, dqTetDrift;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+  }
+  @keyframes dqLeafFall {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(0, calc(110vh + 36px), 0); }
+  }
+  @keyframes dqLeafSway {
+    0%   { translate: 0 0; rotate: 0deg; }
+    25%  { translate: var(--dq-sway, 28px) 0; rotate: 90deg; }
+    50%  { translate: calc(var(--dq-sway, 28px) * -0.7) 0; rotate: 180deg; }
+    75%  { translate: var(--dq-sway, 28px) 0; rotate: 270deg; }
+    100% { translate: 0 0; rotate: 360deg; }
+  }
+  @keyframes dqTetFall {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(0, calc(110vh + 36px), 0); }
+  }
+  @keyframes dqTetDrift {
+    0%, 100% { translate: 0 0; rotate: -6deg; }
+    50%      { translate: var(--dq-tet-sway, 22px) 0; rotate: 12deg; }
+  }
+
+  /* ===================== 4. UPCOMING VIETNAM EVENTS ===================== */
+  #dq-events-section {
+    background: var(--black);
+    padding: 40px 5%;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .dq-events-card {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    animation: dqFadeSlideIn 0.55s ease both;
+  }
+  @keyframes dqFadeSlideIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .dq-events-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap; margin-bottom: 0.85rem;
+  }
+  .dq-events-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+    font-weight: 900; color: var(--gold);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dq-events-controls {
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .dq-mini-btn {
+    background: var(--surface2); color: var(--text);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px; padding: 6px 12px;
+    font-family: inherit; font-size: 0.74rem; font-weight: 600;
+    cursor: pointer; transition: var(--transition);
+  }
+  .dq-mini-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+  .dq-mini-btn.active { background: var(--gold); color: var(--black); border-color: var(--gold); }
+  .dq-next-spotlight {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap;
+    background: linear-gradient(135deg, rgba(201,168,76,0.14), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.34);
+    border-radius: var(--radius); padding: 0.85rem 1.1rem;
+  }
+  .dq-spotlight-label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 0.2rem;
+  }
+  .dq-spotlight-title { font-size: 0.98rem; font-weight: 600; color: var(--text); }
+  .dq-spotlight-meta { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .dq-events-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .dq-events-list.collapsed { display: none; }
+  .dq-event-item {
+    background: var(--surface2);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: var(--radius); padding: 0.85rem 1rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    transition: border-color var(--transition), background var(--transition);
+  }
+  .dq-event-item:hover { border-color: rgba(201,168,76,0.35); background: var(--surface3); }
+  .dq-event-main { min-width: 0; }
+  .dq-event-name {
+    font-size: 0.88rem; font-weight: 600; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dq-event-date { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
+  .dq-event-right {
+    display: flex; flex-direction: column; align-items: flex-end;
+    gap: 0.25rem; flex-shrink: 0;
+  }
+  .dq-event-countdown { font-size: 0.78rem; font-weight: 600; color: var(--gold); }
+  .dq-event-status {
+    font-size: 0.66rem; font-weight: 600;
+    padding: 2px 8px; border-radius: 12px;
+    background: rgba(201,168,76,0.12); color: var(--gold-light);
+  }
+  .dq-event-status.is-today { background: rgba(80,200,120,0.18); color: #7ee0a8; }
+
+  /* ===================== RESPONSIVE & REDUCED MOTION ===================== */
   @media (max-width: 900px) {
     .nav-links { display: none; }
     .hamburger { display: flex; }
     .about-grid { grid-template-columns: 1fr; }
     .about-img-wrap { max-width: 480px; margin: 0 auto; }
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-    .gallery-item:first-child { grid-column: 1; grid-row: 1; }
     .contact-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 600px) {
+    :root {
+      --dq-lantern-top: 66px;
+      --dq-lantern-side: 8px;
+      --dq-lantern-scale: 0.74;
+    }
+    html { scroll-behavior: auto; }
     section { padding: 70px 5%; }
+    #dq-events-section { padding: 32px 5%; }
+    .dq-events-card { padding: 1.1rem; }
     .form-row { grid-template-columns: 1fr; }
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    .gallery-item:first-child { grid-column: 1 / 3; }
     .contact-grid { grid-template-columns: 1fr; }
     .booking-form { padding: 1.5rem; }
     .hero-meta { gap: 1rem; }
@@ -842,77 +1142,47 @@
     .fab { width: 44px; height: 44px; font-size: 1.1rem; }
   }
   @media (max-width: 380px) {
+    :root { --dq-lantern-scale: 0.64; }
     .hero-cta { flex-direction: column; align-items: center; }
     .menu-tabs { gap: 0.4rem; }
     .menu-tab { font-size: 0.72rem; padding: 7px 14px; }
   }
-
-  /* ===================== MARQUEE GALLERY ===================== */
-  .marquee-wrap {
-    overflow: hidden;
-    width: 100%;
-    margin-top: 2rem;
-    padding: 6px 0;
-    cursor: pointer;
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .marquee-track { animation: none; }
+    #dq-leaves-layer,
+    #dq-tet-layer { display: none !important; }
   }
-  .marquee-track {
-    display: flex;
-    gap: 12px;
-    width: max-content;
-    animation: marqueeScroll 40s linear infinite;
-  }
-  .marquee-track.paused { animation-play-state: paused; }
-  @keyframes marqueeScroll {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  .mq-item {
-    flex: 0 0 auto;
-    width: 280px;
-    height: 210px;
-    border-radius: 10px;
-    overflow: hidden;
-    position: relative;
-    cursor: pointer;
-    border: 1px solid rgba(201,168,76,0.15);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  .mq-item.touch-active {
-    border-color: var(--gold);
-    box-shadow: 0 0 18px rgba(201,168,76,0.35);
-  }
-  .mq-item img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-    display: block;
-  }
-  .mq-item:hover img { transform: scale(1.08); }
-  /* Lightbox */
-  #lightbox {
-    display: none; position: fixed; inset: 0; z-index: 9999;
-    background: rgba(0,0,0,0.95);
-    align-items: center; justify-content: center;
-  }
-  #lightbox.open { display: flex; }
-  #lightbox img {
-    max-width: 90vw; max-height: 88vh;
-    border-radius: 8px;
-    box-shadow: 0 0 80px rgba(201,168,76,0.2);
-  }
-  #lightbox-close {
-    position: absolute; top: 1.5rem; right: 1.5rem;
-    width: 42px; height: 42px; border-radius: 50%;
-    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--gold); font-size: 1.2rem; cursor: pointer;
-    transition: background var(--transition);
-  }
-  #lightbox-close:hover { background: rgba(201,168,76,0.3); }
-
 </style>
 </head>
-<body>
+<body class="dq-lanterns-enabled dq-tet-enabled">
+
+<!-- ===================== TWO TRADITIONAL LANTERNS (LEFT: 福 · RIGHT: 禄) ===================== -->
+<div class="dq-lantern-pair" aria-hidden="true">
+  <div class="dq-lantern-anchor dq-lantern-anchor--left">
+    <div class="dq-lantern-cord"></div>
+    <div class="dq-lantern-cap-top"></div>
+    <div class="dq-lantern-body"><span class="dq-lantern-char">福</span></div>
+    <div class="dq-lantern-cap-bottom"></div>
+    <div class="dq-lantern-tassel"></div>
+  </div>
+  <div class="dq-lantern-anchor dq-lantern-anchor--right">
+    <div class="dq-lantern-cord"></div>
+    <div class="dq-lantern-cap-top"></div>
+    <div class="dq-lantern-body"><span class="dq-lantern-char">禄</span></div>
+    <div class="dq-lantern-cap-bottom"></div>
+    <div class="dq-lantern-tassel"></div>
+  </div>
+</div>
+
+<!-- ===================== INDEPENDENT DECOR LAYERS ===================== -->
+<div id="dq-leaves-layer" aria-hidden="true"></div>
+<div id="dq-tet-layer" aria-hidden="true"></div>
 
 <!-- ===================== NAV ===================== -->
 <nav id="navbar">
@@ -922,7 +1192,6 @@
     <li><a href="#about">Giới Thiệu</a></li>
     <li><a href="#menu">Thực Đơn</a></li>
     <li><a href="#gallery">Hình Ảnh</a></li>
-    <li style="display:none"><a href="#video">Video</a></li>
     <li><a href="#booking">Đặt Bàn</a></li>
     <li><a href="#map">Vị Trí</a></li>
     <li><a href="#contact">Liên Hệ</a></li>
@@ -938,7 +1207,6 @@
     <li><a href="#about" class="mobile-link">ℹ️ Giới Thiệu</a></li>
     <li><a href="#menu" class="mobile-link">🍽️ Thực Đơn</a></li>
     <li><a href="#gallery" class="mobile-link">📷 Hình Ảnh</a></li>
-    <li style="display:none"><a href="#video" class="mobile-link">🎬 Video</a></li>
     <li><a href="#booking" class="mobile-link">📅 Đặt Bàn</a></li>
     <li><a href="#map" class="mobile-link">📍 Vị Trí</a></li>
     <li><a href="#contact" class="mobile-link">📞 Liên Hệ</a></li>
@@ -958,7 +1226,7 @@
     <div class="hero-meta">
       <div class="hero-meta-item">🕓 Mở cửa <strong>09:00 – 22:30</strong></div>
       <div class="hero-dot"></div>
-      <div class="hero-meta-item">?? Liên Hệ <strong>0907 977 438</strong></div>
+      <div class="hero-meta-item">📞 Liên Hệ <strong>0907 977 438</strong></div>
       <div class="hero-dot"></div>
       <div class="hero-meta-item">📍 231 Phạm Ngũ Lão, Bảo An, Khánh Hòa</div>
     </div>
@@ -973,12 +1241,28 @@
   </div>
 </section>
 
+<!-- ===================== UPCOMING VIETNAM EVENTS & SEASONAL CONTROLS ===================== -->
+<section id="dq-events-section" aria-label="Sự kiện sắp tới">
+  <div class="container">
+    <div class="dq-events-card">
+      <div class="dq-events-header">
+        <h2 class="dq-events-heading">📅 SỰ KIỆN SẮP TỚI</h2>
+        <div class="dq-events-controls">
+          <button type="button" class="dq-mini-btn" id="dqToggleEventsListBtn" aria-expanded="false">Mở rộng ▼</button>
+        </div>
+      </div>
+      <div class="dq-next-spotlight" id="dqNextEventSpotlight"></div>
+      <div class="dq-events-list collapsed" id="dqEventsList"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== ABOUT ===================== -->
 <section id="about">
   <div class="container">
     <div class="about-grid">
       <div class="about-img-wrap reveal">
-        <img src="https://i.ibb.co/nqdn5g5W/IMG-20260625-204048.png"alt="Không gian MÂY FOOD – View sông">
+        <img src="https://i.ibb.co/nqdn5g5W/IMG-20260625-204048.png" alt="Không gian MÂY FOOD – View sông">
       </div>
       <div>
         <p class="section-eyebrow reveal">Về chúng tôi</p>
@@ -1026,396 +1310,377 @@
     <p class="section-eyebrow reveal">Khám phá</p>
     <h2 class="section-title reveal reveal-delay-1">Thực Đơn <em>Đặc Sắc</em></h2>
     <div class="gold-line reveal reveal-delay-1"></div>
-    <p class="section-eyebrow">#Lướt sang trái để xem các món ăn ></p>
+    <p class="section-eyebrow">#Lướt sang trái để xem các món ăn &gt;</p>
+
     <div class="menu-search-wrap reveal reveal-delay-1">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <input type="text" id="menu-search" placeholder="Tìm món ăn... (ví dụ: lẩu, mực, gà)" autocomplete="off">
-      <button id="menu-search-clear" title="Xóa tìm kiếm">✕</button>
+      <button type="button" id="menu-search-clear" title="Xóa tìm kiếm">✕</button>
     </div>
     <p class="menu-search-info" id="menu-search-info"></p>
 
     <div class="menu-toggle-wrap reveal reveal-delay-2">
       <div class="menu-tabs-panel" id="menu-tabs-panel">
         <div class="menu-tabs" id="menu-tabs">
-          <button class="menu-tab active" data-tab="dacbiet">✨ Đặc biệt</button>
-          <button class="menu-tab" data-tab="ga">🍗 Gà - Sụn</button>
-          <button class="menu-tab" data-tab="dauhu">🥢 Đậu hủ - Khổ qua - Khoai</button>
-          <button class="menu-tab" data-tab="salad">🥗 Salad - Ngũ quả</button>
-          <button class="menu-tab" data-tab="rau">🥬 Rau - Xào</button>
-          <button class="menu-tab" data-tab="mixao">🍜 Mì xào</button>
-          <button class="menu-tab" data-tab="tom">🍤 Tôm</button>
-          <button class="menu-tab" data-tab="muc">🦑 Mực</button>
-          <button class="menu-tab" data-tab="lau">🍲 Lẩu</button>
-          <button class="menu-tab" data-tab="cabien">🐟 Cá biển - Nai</button>
-          <button class="menu-tab" data-tab="casong">🐠 Cá sông - Ếch - Lươn</button>
-          <button class="menu-tab" data-tab="cakho">🐡 Cá khô - Combo nướng</button>
-          <button class="menu-tab" data-tab="cangu">🐋 Cá ngừ đại dương</button>
-          <button class="menu-tab" data-tab="dongdoi">🍢 Dông - Đồ nhậu khác</button>
-          <button class="menu-tab" data-tab="bo">🐂 Bò - Cháo - Cánh gà</button>
-          <button class="menu-tab" data-tab="heorung">🐗 Heo rừng - Heo - Nấm</button>
-          <button class="menu-tab" data-tab="haugoi">🦪 Hàu - Gỏi - Cơm chiên</button>
-          <button class="menu-tab" data-tab="monmoi">🆕 Món mới</button>
+          <button type="button" class="menu-tab active" data-tab="dacbiet">✨ Đặc biệt</button>
+          <button type="button" class="menu-tab" data-tab="ga">🍗 Gà - Sụn</button>
+          <button type="button" class="menu-tab" data-tab="dauhu">🥢 Đậu hủ - Khổ qua - Khoai</button>
+          <button type="button" class="menu-tab" data-tab="salad">🥗 Salad - Ngũ quả</button>
+          <button type="button" class="menu-tab" data-tab="rau">🥬 Rau - Xào</button>
+          <button type="button" class="menu-tab" data-tab="mixao">🍜 Mì xào</button>
+          <button type="button" class="menu-tab" data-tab="tom">🍤 Tôm</button>
+          <button type="button" class="menu-tab" data-tab="muc">🦑 Mực</button>
+          <button type="button" class="menu-tab" data-tab="lau">🍲 Lẩu</button>
+          <button type="button" class="menu-tab" data-tab="cabien">🐟 Cá biển - Nai</button>
+          <button type="button" class="menu-tab" data-tab="casong">🐠 Cá sông - Ếch - Lươn</button>
+          <button type="button" class="menu-tab" data-tab="cakho">🐡 Cá khô - Combo nướng</button>
+          <button type="button" class="menu-tab" data-tab="cangu">🐋 Cá ngừ đại dương</button>
+          <button type="button" class="menu-tab" data-tab="dongdoi">🍢 Dông - Đồ nhậu khác</button>
+          <button type="button" class="menu-tab" data-tab="bo">🐂 Bò - Cháo - Cánh gà</button>
+          <button type="button" class="menu-tab" data-tab="heorung">🐗 Heo rừng - Heo - Nấm</button>
+          <button type="button" class="menu-tab" data-tab="haugoi">🦪 Hàu - Gỏi - Cơm chiên</button>
+          <button type="button" class="menu-tab" data-tab="monmoi">🆕 Món mới</button>
         </div>
       </div>
       <p class="menu-swipe-hint">⟵ Vuốt để xem thêm nhóm món ⟶</p>
     </div>
 
     <div class="menu-pages-viewport" id="menu-pages-viewport">
+      <div class="menu-page">
+        <div class="menu-panel active menu-grid" id="tab-dacbiet">
+          <div class="menu-item"><div><div class="menu-item-name">Đậu hủ Mây đặc biệt</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cơm chiên Mây đặc biệt</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gỏi Mây đặc biệt</div></div><div class="menu-item-price">109.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu Mây đặc biệt</div></div><div class="menu-item-price">339.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng Mây đặc biệt</div></div><div class="menu-item-price">139.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bạch tuộc Mây đặc biệt</div></div><div class="menu-item-price">149.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà mẹt 5 món</div></div><div class="menu-item-price">479.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Đặc biệt -->
-    <div class="menu-panel active menu-grid" id="tab-dacbiet">
-      <div class="menu-item"><div><div class="menu-item-name">Đậu hủ Mây đặc biệt</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cơm chiên Mây đặc biệt</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gỏi Mây đặc biệt</div></div><div class="menu-item-price">109.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu Mây đặc biệt</div></div><div class="menu-item-price">339.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng Mây đặc biệt</div></div><div class="menu-item-price">139.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bạch tuộc Mây đặc biệt</div></div><div class="menu-item-price">149.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà mẹt 5 món</div></div><div class="menu-item-price">479.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-ga">
+          <div class="menu-item"><div><div class="menu-item-name">Gà nướng muối ớt</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà hấp hành</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà hấp muối</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà sốt mắm nhĩ</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà nổ muối</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà rang tiêu</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà mái mơ</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">250.000đ/kg/món</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mướp xào lòng</div><div class="menu-item-note">Món thêm</div></div><div class="menu-item-price">+35.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà tre hấp hành</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">209.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu gà tre</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">250.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà tre hấp muối, gà nổ muối</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">229.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà tre sốt mắm nhĩ</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">250.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà tre rang tiêu</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">250.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà ác tiềm thuốc Bắc</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">369.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà ác tiềm thuốc Bắc (nhỏ)</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">279.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo cay Thái</div></div><div class="menu-item-price">79.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo mỡ hành</div></div><div class="menu-item-price">79.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo xào sả ớt</div></div><div class="menu-item-price">79.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo bơ cay</div></div><div class="menu-item-price">79.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo chiên mắm</div></div><div class="menu-item-price">79.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo cháy tỏi</div></div><div class="menu-item-price">79.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Đậu hủ - Khổ qua - Khoai -->
-    <div class="menu-panel menu-grid" id="tab-dauhu">
-      <div class="menu-item"><div><div class="menu-item-name">Đậu hủ BaSa hấp tía tô</div></div><div class="menu-item-price">49.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Đậu hủ BaSa chiên giòn</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Đậu hủ thường hấp</div></div><div class="menu-item-price">35.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Đậu hủ thường chiên giòn</div></div><div class="menu-item-price">45.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Khổ qua chà bông</div></div><div class="menu-item-price">75.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Khổ qua xào trứng</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bắp xào hành</div></div><div class="menu-item-price">45.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bắp xào tép khô</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bắp xào tôm khô</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Khoai tây chiên</div></div><div class="menu-item-price">45.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Khoai tây bơ đường</div></div><div class="menu-item-price">49.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-dauhu">
+          <div class="menu-item"><div><div class="menu-item-name">Đậu hủ BaSa hấp tía tô</div></div><div class="menu-item-price">49.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Đậu hủ BaSa chiên giòn</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Đậu hủ thường hấp</div></div><div class="menu-item-price">35.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Đậu hủ thường chiên giòn</div></div><div class="menu-item-price">45.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Khổ qua chà bông</div></div><div class="menu-item-price">75.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Khổ qua xào trứng</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bắp xào hành</div></div><div class="menu-item-price">45.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bắp xào tép khô</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bắp xào tôm khô</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Khoai tây chiên</div></div><div class="menu-item-price">45.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Khoai tây bơ đường</div></div><div class="menu-item-price">49.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Salad - Ngũ quả -->
-    <div class="menu-panel menu-grid" id="tab-salad">
-      <div class="menu-item"><div><div class="menu-item-name">Salad trộn dầu giấm</div></div><div class="menu-item-price">45.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Salad trứng</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Salad bò</div></div><div class="menu-item-price">69.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Salad bò, trứng</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ngũ quả kho quẹt</div></div><div class="menu-item-price">75.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ngũ quả luộc + trứng</div></div><div class="menu-item-price">79.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Đậu bắp hấp + chao</div></div><div class="menu-item-price">35.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bầu luộc</div></div><div class="menu-item-price">35.000đ</div></div>
-    </div>
-    
-    </div>
-    <div class="menu-page">
-    <!-- Tab Gà - Sụn -->
-    <div class="menu-panel menu-grid" id="tab-ga">
-      <div class="menu-item"><div><div class="menu-item-name">Gà nướng muối ớt</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà hấp hành</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà hấp muối</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà sốt mắm nhĩ</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà nổ muối</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà rang tiêu</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">230.000đ/kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà mái mơ</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">250.000đ/kg/món</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mướp xào lòng</div><div class="menu-item-note">Món thêm</div></div><div class="menu-item-price">+35.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà tre hấp hành</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">209.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu gà tre</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">250.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà tre hấp muối, gà nổ muối</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">229.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà tre sốt mắm nhĩ</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">250.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà tre rang tiêu</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">250.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà ác tiềm thuốc Bắc</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">369.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà ác tiềm thuốc Bắc (nhỏ)</div><div class="menu-item-note">Món chờ 30 phút</div></div><div class="menu-item-price">279.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo cay Thái</div></div><div class="menu-item-price">79.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo mỡ hành</div></div><div class="menu-item-price">79.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo xào sả ớt</div></div><div class="menu-item-price">79.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo bơ cay</div></div><div class="menu-item-price">79.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo chiên mắm</div></div><div class="menu-item-price">79.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Sụn gà/sụn heo cháy tỏi</div></div><div class="menu-item-price">79.000đ</div></div>
-    </div>
-    
-    <div class="menu-page">
-    <!-- Tab Rau - Xào -->
-    <div class="menu-panel menu-grid" id="tab-rau">
-      <div class="menu-item"><div><div class="menu-item-name">Kim chi Hàn Quốc</div></div><div class="menu-item-price">35.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Rau lang xào tỏi</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Rau lang luộc</div></div><div class="menu-item-price">45.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Rau lang luộc kho quẹt</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Rau muống xào tỏi</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Rau muống luộc</div></div><div class="menu-item-price">45.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cải thìa xào tỏi</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Rau thập cẩm luộc</div></div><div class="menu-item-price">45.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Rau thập cẩm kho quẹt</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Măng tây xào tỏi</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Măng tây xào bò</div></div><div class="menu-item-price">85.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Hoa thiên lý xào tỏi</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Hoa thiên lý xào bò</div></div><div class="menu-item-price">75.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Rau lẩu thêm</div></div><div class="menu-item-price">20.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Nấm xào tỏi</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Nấm xào chay</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bí nụ xào tỏi</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bí nụ luộc</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bí nụ luộc kho quẹt</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Đọt bí/bầu/su luộc</div></div><div class="menu-item-price">45.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Đọt bí/bầu/su xào</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cải mầm trộn dầu giấm</div></div><div class="menu-item-price">45.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-salad">
+          <div class="menu-item"><div><div class="menu-item-name">Salad trộn dầu giấm</div></div><div class="menu-item-price">45.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Salad trứng</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Salad bò</div></div><div class="menu-item-price">69.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Salad bò, trứng</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ngũ quả kho quẹt</div></div><div class="menu-item-price">75.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ngũ quả luộc + trứng</div></div><div class="menu-item-price">79.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Đậu bắp hấp + chao</div></div><div class="menu-item-price">35.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bầu luộc</div></div><div class="menu-item-price">35.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Mì xào -->
-    <div class="menu-panel menu-grid" id="tab-mixao">
-      <div class="menu-item"><div><div class="menu-item-name">Mì xào hải sản</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mì xào bò</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mì xào cải</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mì xào Singapore</div></div><div class="menu-item-price">129.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mì trộn hải sản</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mì trộn bò</div></div><div class="menu-item-price">95.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-rau">
+          <div class="menu-item"><div><div class="menu-item-name">Kim chi Hàn Quốc</div></div><div class="menu-item-price">35.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Rau lang xào tỏi</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Rau lang luộc</div></div><div class="menu-item-price">45.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Rau lang luộc kho quẹt</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Rau muống xào tỏi</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Rau muống luộc</div></div><div class="menu-item-price">45.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cải thìa xào tỏi</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Rau thập cẩm luộc</div></div><div class="menu-item-price">45.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Rau thập cẩm kho quẹt</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Măng tây xào tỏi</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Măng tây xào bò</div></div><div class="menu-item-price">85.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Hoa thiên lý xào tỏi</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Hoa thiên lý xào bò</div></div><div class="menu-item-price">75.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Rau lẩu thêm</div></div><div class="menu-item-price">20.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Nấm xào tỏi</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Nấm xào chay</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bí nụ xào tỏi</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bí nụ luộc</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bí nụ luộc kho quẹt</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Đọt bí/bầu/su luộc</div></div><div class="menu-item-price">45.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Đọt bí/bầu/su xào</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cải mầm trộn dầu giấm</div></div><div class="menu-item-price">45.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Tôm -->
-    <div class="menu-panel menu-grid" id="tab-tom">
-      <div class="menu-item"><div><div class="menu-item-name">Tôm chiên xù</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Tôm chiên giòn</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Tôm cháy tỏi</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Tôm ram me</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Tôm nướng</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Tôm hấp nước dừa</div><div class="menu-item-note">Theo ngày</div></div><div class="menu-item-price">Theo ngày</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Tôm hấp</div><div class="menu-item-note">Theo ngày</div></div><div class="menu-item-price">Theo ngày</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-mixao">
+          <div class="menu-item"><div><div class="menu-item-name">Mì xào hải sản</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mì xào bò</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mì xào cải</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mì xào Singapore</div></div><div class="menu-item-price">129.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mì trộn hải sản</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mì trộn bò</div></div><div class="menu-item-price">95.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Lẩu -->
-    <div class="menu-panel menu-grid" id="tab-lau">
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu hải sản</div></div><div class="menu-item-price">250.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu Thái</div></div><div class="menu-item-price">250.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu cá lóc</div></div><div class="menu-item-price">189.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu cá lóc hoa chuối</div></div><div class="menu-item-price">199.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu lươn</div></div><div class="menu-item-price">199.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu lươn cua đồng</div></div><div class="menu-item-price">219.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu lươn măng chua</div></div><div class="menu-item-price">199.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch lá dang, lá me</div></div><div class="menu-item-price">179.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch riêu cua</div></div><div class="menu-item-price">219.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch măng chua</div></div><div class="menu-item-price">179.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu cá thác lác khổ qua</div></div><div class="menu-item-price">179.000₫</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu cá bóp / cá mú</div></div><div class="menu-item-price">Liên hệ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu mắt cá ngừ nấu lá me</div></div><div class="menu-item-price">230.000₫</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch nấu lá me</div></div><div class="menu-item-price">179.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch lá dang</div></div><div class="menu-item-price">179.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch cua đồng</div></div><div class="menu-item-price">219.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu nấm hải sản</div></div><div class="menu-item-price">239.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu gà tre</div></div><div class="menu-item-price">250.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-tom">
+          <div class="menu-item"><div><div class="menu-item-name">Tôm chiên xù</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Tôm chiên giòn</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Tôm cháy tỏi</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Tôm ram me</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Tôm nướng</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Tôm hấp nước dừa</div><div class="menu-item-note">Theo ngày</div></div><div class="menu-item-price">Theo ngày</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Tôm hấp</div><div class="menu-item-note">Theo ngày</div></div><div class="menu-item-price">Theo ngày</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Cá biển - Nai -->
-    <div class="menu-panel menu-grid" id="tab-cabien">
-      <div class="menu-item"><div><div class="menu-item-name">Cá bò da/cá chim/cá dìa/cá tắc kè/cá bóp/cá bè nướng - hấp</div><div class="menu-item-note">Tính theo kg</div></div><div class="menu-item-price">Theo kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá dìa nấu lá me</div></div><div class="menu-item-price">Tính theo kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá mú hấp cuốn bánh tráng</div></div><div class="menu-item-price">Tính theo kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lẩu cá mú</div></div><div class="menu-item-price">Tính theo kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá mú phi-lê chấm mù tạt</div></div><div class="menu-item-price">Tính theo kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Nai hấp</div></div><div class="menu-item-price">95.000₫</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Nai nướng muối ớt</div></div><div class="menu-item-price">95.000₫</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Nai xào sả ớt</div></div><div class="menu-item-price">95.000₫</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Nai nhúng mẻ</div></div><div class="menu-item-price">170.000₫</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Nai nhúng giấm</div></div><div class="menu-item-price">170.000₫</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-muc">
+          <div class="menu-item"><div><div class="menu-item-name">Mực xào chua ngọt</div></div><div class="menu-item-price">105.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực chiên xù</div></div><div class="menu-item-price">105.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực nướng muối ớt</div></div><div class="menu-item-price">105.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực nướng chao</div></div><div class="menu-item-price">105.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực hấp hành cần</div></div><div class="menu-item-price">115.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực né sa tế</div></div><div class="menu-item-price">150.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực khô</div><div class="menu-item-note">Theo thời giá</div></div><div class="menu-item-price">Theo thời giá</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực lá, mực nang, mực ống</div><div class="menu-item-note">Theo thời giá</div></div><div class="menu-item-price">Theo thời giá</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực một nắng</div><div class="menu-item-note">Theo thời giá</div></div><div class="menu-item-price">Theo thời giá</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực trứng chiên mắm</div></div><div class="menu-item-price">109.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực trứng chiên giòn/xù/bơ</div></div><div class="menu-item-price">109.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mực trứng hấp</div></div><div class="menu-item-price">109.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Cá sông - Ếch - Lươn -->
-    <div class="menu-panel menu-grid" id="tab-casong">
-      <div class="menu-item"><div><div class="menu-item-name">Cá lóc hấp bầu</div></div><div class="menu-item-price">179.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá lóc chiên giòn</div></div><div class="menu-item-price">179.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá lóc um bún tàu</div></div><div class="menu-item-price">179.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá lóc nướng giấy bạc/nướng trụi</div></div><div class="menu-item-price">179.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá rô chiên xù</div></div><div class="menu-item-price">85.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Chình sông</div><div class="menu-item-note">Theo kỳ</div></div><div class="menu-item-price">Theo kỳ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá lăng</div><div class="menu-item-note">Theo kỳ</div></div><div class="menu-item-price">Theo kỳ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ếch xào sả ớt</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ếch xào lăn</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ếch chiên bơ</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ếch nướng muối ớt</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ếch ủ rơm</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ếch nổ muối hột</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lươn xào sả ớt</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lươn chiên giòn</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lươn xào lá lốt</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lươn xào lăn</div></div><div class="menu-item-price">109.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lươn bằm xúc bánh tráng</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lươn um chuối</div></div><div class="menu-item-price">169.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Lươn đùm</div></div><div class="menu-item-price">139.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-lau">
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu hải sản</div></div><div class="menu-item-price">250.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu Thái</div></div><div class="menu-item-price">250.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu cá lóc</div></div><div class="menu-item-price">189.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu cá lóc hoa chuối</div></div><div class="menu-item-price">199.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu lươn</div></div><div class="menu-item-price">199.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu lươn cua đồng</div></div><div class="menu-item-price">219.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu lươn măng chua</div></div><div class="menu-item-price">199.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch lá dang, lá me</div></div><div class="menu-item-price">179.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch riêu cua</div></div><div class="menu-item-price">219.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch măng chua</div></div><div class="menu-item-price">179.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu cá thác lác khổ qua</div></div><div class="menu-item-price">179.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu cá bóp / cá mú</div></div><div class="menu-item-price">Liên hệ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu mắt cá ngừ nấu lá me</div></div><div class="menu-item-price">230.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch nấu lá me</div></div><div class="menu-item-price">179.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch lá dang</div></div><div class="menu-item-price">179.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu ếch cua đồng</div></div><div class="menu-item-price">219.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu nấm hải sản</div></div><div class="menu-item-price">239.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu gà tre</div></div><div class="menu-item-price">250.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Cá khô - Combo nướng -->
-    <div class="menu-panel menu-grid" id="tab-cakho">
-      <div class="menu-item"><div><div class="menu-item-name">Cá nhồng nướng</div></div><div class="menu-item-price">69.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá chỉ vàng nướng</div></div><div class="menu-item-price">69.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá đuối nướng</div></div><div class="menu-item-price">79.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá khoai nướng</div></div><div class="menu-item-price">69.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cá dành nướng</div></div><div class="menu-item-price">69.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ba chỉ heo nướng - 1/2kg</div></div><div class="menu-item-price">209.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà ta (tính kg)</div></div><div class="menu-item-price">230.000đ/kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Combo 1: Bạch tuộc, tôm, cá</div></div><div class="menu-item-price">379.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Combo 2: Ba chỉ heo, gà, hải sản</div></div><div class="menu-item-price">559.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Combo 3: Cá mú, ba chỉ bò, mực, tôm, gà</div></div><div class="menu-item-price">999.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà mẹt 5 món</div><div class="menu-item-note">45 phút</div></div><div class="menu-item-price">479.000₫</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-cabien">
+          <div class="menu-item"><div><div class="menu-item-name">Cá bò da/cá chim/cá dìa/cá tắc kè/cá bóp/cá bè nướng - hấp</div><div class="menu-item-note">Tính theo kg</div></div><div class="menu-item-price">Theo kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá dìa nấu lá me</div></div><div class="menu-item-price">Tính theo kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá mú hấp cuốn bánh tráng</div></div><div class="menu-item-price">Tính theo kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lẩu cá mú</div></div><div class="menu-item-price">Tính theo kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá mú phi-lê chấm mù tạt</div></div><div class="menu-item-price">Tính theo kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Nai hấp</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Nai nướng muối ớt</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Nai xào sả ớt</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Nai nhúng mẻ</div></div><div class="menu-item-price">170.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Nai nhúng giấm</div></div><div class="menu-item-price">170.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Cá ngừ đại dương -->
-    <div class="menu-panel menu-grid" id="tab-cangu">
-      <div class="menu-item"><div><div class="menu-item-name">Trứng cá ngừ chiên mắm</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Trứng cá ngừ hấp hành</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Trứng cá ngừ xào chua ngọt</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bao tử cá ngừ xào sả ớt</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bao tử cá ngừ hấp tiêu</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bao tử cá ngừ hầm tiêu</div></div><div class="menu-item-price">159.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mắt cá ngừ hầm tiêu</div></div><div class="menu-item-price">89.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-casong">
+          <div class="menu-item"><div><div class="menu-item-name">Cá lóc hấp bầu</div></div><div class="menu-item-price">179.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá lóc chiên giòn</div></div><div class="menu-item-price">179.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá lóc um bún tàu</div></div><div class="menu-item-price">179.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá lóc nướng giấy bạc/nướng trụi</div></div><div class="menu-item-price">179.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá rô chiên xù</div></div><div class="menu-item-price">85.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Chình sông</div><div class="menu-item-note">Theo kg</div></div><div class="menu-item-price">Theo kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá lăng</div><div class="menu-item-note">Theo kg</div></div><div class="menu-item-price">Theo kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ếch xào sả ớt</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ếch xào lăn</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ếch chiên bơ</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ếch nướng muối ớt</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ếch ủ rơm</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ếch nổ muối hột</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lươn xào sả ớt</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lươn chiên giòn</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lươn xào lá lốt</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lươn xào lăn</div></div><div class="menu-item-price">109.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lươn bằm xúc bánh tráng</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lươn um chuối</div></div><div class="menu-item-price">169.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Lươn đùm</div></div><div class="menu-item-price">139.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Dông - Đồ nhậu khác -->
-    <div class="menu-panel menu-grid" id="tab-dongdoi">
-      <div class="menu-item"><div><div class="menu-item-name">Dông cát gỏi</div></div><div class="menu-item-price">120.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Dông cát nướng</div><div class="menu-item-note">80k - 100k/lạng</div></div><div class="menu-item-price">80k-100k/lạng</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Dông cát bằm xúc bánh tráng</div></div><div class="menu-item-price">Liên hệ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Dông cát nấu lá me</div></div><div class="menu-item-price">Liên hệ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Dông trường gói</div></div><div class="menu-item-price">120.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Dông trường hấp</div></div><div class="menu-item-price">120.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Dông trường xào sả ớt</div></div><div class="menu-item-price">120.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Dông trường xào cải chua</div></div><div class="menu-item-price">120.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Dông trường xào chua ngọt</div></div><div class="menu-item-price">120.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-cakho">
+          <div class="menu-item"><div><div class="menu-item-name">Cá nhồng nướng</div></div><div class="menu-item-price">69.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá chỉ vàng nướng</div></div><div class="menu-item-price">69.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá đuối nướng</div></div><div class="menu-item-price">79.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá khoai nướng</div></div><div class="menu-item-price">69.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cá dành nướng</div></div><div class="menu-item-price">69.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ba chỉ heo nướng - 1/2kg</div></div><div class="menu-item-price">209.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà ta (tính kg)</div></div><div class="menu-item-price">230.000đ/kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Combo 1: Bạch tuộc, tôm, cá</div></div><div class="menu-item-price">379.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Combo 2: Ba chỉ heo, gà, hải sản</div></div><div class="menu-item-price">559.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Combo 3: Cá mú, ba chỉ bò, mực, tôm, gà</div></div><div class="menu-item-price">999.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà mẹt 5 món</div><div class="menu-item-note">45 phút</div></div><div class="menu-item-price">479.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Bò - Cháo - Cánh gà -->
-    <div class="menu-panel menu-grid" id="tab-bo">
-      <div class="menu-item"><div><div class="menu-item-name">Bò xào sả ớt</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bò lúc lắc + khoai tây</div></div><div class="menu-item-price">119.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bò cuộn cải xanh</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bò cuộn lá lốt</div></div><div class="menu-item-price">150.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bò xào chua ngọt</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bò xào cải chua</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bò sốt tiêu xanh</div></div><div class="menu-item-price">109.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bò bít tết</div></div><div class="menu-item-price">119.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bò nhúng giấm</div></div><div class="menu-item-price">169.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bò nhúng mẻ</div></div><div class="menu-item-price">169.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bắp bò ngâm mắm nhĩ</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gân bò xào sả ớt</div></div><div class="menu-item-price">85.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gân bò xào cải chua</div></div><div class="menu-item-price">85.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cháo hàu</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cháo bò</div></div><div class="menu-item-price">109.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cháo hải sản</div></div><div class="menu-item-price">149.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cháo bò câu (1 con)</div></div><div class="menu-item-price">129.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cánh gà nướng muối</div></div><div class="menu-item-price">69.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cánh gà bơ cay</div></div><div class="menu-item-price">69.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cánh gà rang me</div></div><div class="menu-item-price">69.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cánh gà chiên mắm</div></div><div class="menu-item-price">69.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-cangu">
+          <div class="menu-item"><div><div class="menu-item-name">Trứng cá ngừ chiên mắm</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Trứng cá ngừ hấp hành</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Trứng cá ngừ xào chua ngọt</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bao tử cá ngừ xào sả ớt</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bao tử cá ngừ hấp tiêu</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bao tử cá ngừ hầm tiêu</div></div><div class="menu-item-price">159.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mắt cá ngừ hầm tiêu</div></div><div class="menu-item-price">89.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Heo rừng - Heo - Nấm -->
-    <div class="menu-panel menu-grid" id="tab-heorung">
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng xào sả ớt</div></div><div class="menu-item-price">105.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng xào lăn</div></div><div class="menu-item-price">105.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng nướng muối ớt</div></div><div class="menu-item-price">105.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng nướng giả cầy</div></div><div class="menu-item-price">119.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng nướng giấy bạc</div></div><div class="menu-item-price">119.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng rang tiêu</div></div><div class="menu-item-price">109.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng hấp sả</div></div><div class="menu-item-price">109.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng ram bắc</div></div><div class="menu-item-price">119.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng nhúng mẻ</div></div><div class="menu-item-price">169.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Heo rừng nhúng giấm</div></div><div class="menu-item-price">169.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ba chỉ nướng</div></div><div class="menu-item-price">85.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Sườn heo xào chua ngọt</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Sườn heo nướng ngũ vị</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Sườn heo nướng muối ớt</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ba chỉ luộc + bún mắm nêm</div></div><div class="menu-item-price">109.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mẹt bún đậu mắm tôm</div></div><div class="menu-item-price">129.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bao tử hầm tiêu xanh</div></div><div class="menu-item-price">139.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bao tử hấp tiêu xanh</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bao tử xào sả ớt</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bao tử bát bửu</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Nấm - đậu hũ cuộn giấy bạc</div></div><div class="menu-item-price">179.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-dongdoi">
+          <div class="menu-item"><div><div class="menu-item-name">Dông cát gỏi</div></div><div class="menu-item-price">120.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Dông cát nướng</div><div class="menu-item-note">80k - 100k/lạng</div></div><div class="menu-item-price">80k-100k/lạng</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Dông cát bằm xúc bánh tráng</div></div><div class="menu-item-price">Liên hệ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Dông cát nấu lá me</div></div><div class="menu-item-price">Liên hệ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Dông trường gỏi</div></div><div class="menu-item-price">120.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Dông trường hấp</div></div><div class="menu-item-price">120.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Dông trường xào sả ớt</div></div><div class="menu-item-price">120.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Dông trường xào cải chua</div></div><div class="menu-item-price">120.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Dông trường xào chua ngọt</div></div><div class="menu-item-price">120.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Hàu - Gỏi - Cơm chiên -->
-    <div class="menu-panel menu-grid" id="tab-haugoi">
-      <div class="menu-item"><div><div class="menu-item-name">Hàu nướng phomai</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Hàu nướng mỡ hành</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Hàu đút lò</div></div><div class="menu-item-price">99.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Hàu mù tạt</div></div><div class="menu-item-price">149.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gỏi xoài cá cơm mồm</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gỏi chân gà rút xương</div></div><div class="menu-item-price">85.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gỏi chân gà cóc xoài</div></div><div class="menu-item-price">85.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gỏi hải sản</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gỏi bò bóp thấu</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gỏi Dông</div></div><div class="menu-item-price">120.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gỏi hoa chuối tôm thịt</div></div><div class="menu-item-price">109.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gỏi gà tre hoa chuối</div></div><div class="menu-item-price">225.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gỏi bò Thái Lan</div></div><div class="menu-item-price">119.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cơm chiên ớt xanh</div></div><div class="menu-item-price">55.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cơm chiên trứng</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cơm chiên dương châu</div></div><div class="menu-item-price">79.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cơm chiên cá mặn</div></div><div class="menu-item-price">65.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cơm chiên hải sản</div></div><div class="menu-item-price">89.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cơm chiên Mây đặc biệt</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cơm chiên bò trứng trứng</div></div><div class="menu-item-price">119.000đ</div></div>
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-bo">
+          <div class="menu-item"><div><div class="menu-item-name">Bò xào sả ớt</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bò lúc lắc + khoai tây</div></div><div class="menu-item-price">119.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bò cuộn cải xanh</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bò cuộn lá lốt</div></div><div class="menu-item-price">150.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bò xào chua ngọt</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bò xào cải chua</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bò sốt tiêu xanh</div></div><div class="menu-item-price">109.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bò bít tết</div></div><div class="menu-item-price">119.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bò nhúng giấm</div></div><div class="menu-item-price">169.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bò nhúng mẻ</div></div><div class="menu-item-price">169.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bắp bò ngâm mắm nhĩ</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gân bò xào sả ớt</div></div><div class="menu-item-price">85.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gân bò xào cải chua</div></div><div class="menu-item-price">85.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cháo hàu</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cháo bò</div></div><div class="menu-item-price">109.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cháo hải sản</div></div><div class="menu-item-price">149.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cháo bò câu (1 con)</div></div><div class="menu-item-price">129.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cánh gà nướng muối</div></div><div class="menu-item-price">69.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cánh gà bơ cay</div></div><div class="menu-item-price">69.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cánh gà rang me</div></div><div class="menu-item-price">69.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cánh gà chiên mắm</div></div><div class="menu-item-price">69.000đ</div></div>
+        </div>
+      </div>
 
-    <div class="menu-page">
-    <!-- Tab Mực -->
-    <div class="menu-panel menu-grid" id="tab-muc">
-      <div class="menu-item"><div><div class="menu-item-name">Mực xào chua ngọt</div></div><div class="menu-item-price">105.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực chiên xù</div></div><div class="menu-item-price">105.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực nướng muối ớt</div></div><div class="menu-item-price">105.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực nướng chao</div></div><div class="menu-item-price">105.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực hấp hành cần</div></div><div class="menu-item-price">115.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực né sa tế</div></div><div class="menu-item-price">150.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực khô</div><div class="menu-item-note">Theo thời giá</div></div><div class="menu-item-price">Theo thời giá</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực lá, mực nang, mực ống</div><div class="menu-item-note">Theo thời giá</div></div><div class="menu-item-price">Theo thời giá</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực một nắng</div><div class="menu-item-note">Theo thời giá</div></div><div class="menu-item-price">Theo thời giá</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực trứng chiên mắm</div></div><div class="menu-item-price">109.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực trứng chiên giòn/xù/bơ</div></div><div class="menu-item-price">109.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Mực trứng hấp</div></div><div class="menu-item-price">109.000đ</div></div>
-    </div>
-    
-    <div class="menu-page">
-    <!-- Tab Món mới -->
-    <div class="menu-panel menu-grid" id="tab-monmoi">
-      <div class="menu-item"><div><div class="menu-item-name">Bò 1 nắng chấm muối kiến</div></div><div class="menu-item-price">150.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà nướng ống tre (gà tre)</div></div><div class="menu-item-price">250.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Gà nướng ống tre (gà ta)</div></div><div class="menu-item-price">230.000đ/kg</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bạch tuộc nhúng mẻ</div></div><div class="menu-item-price">179.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bạch tuộc xông hơi</div></div><div class="menu-item-price">149.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Bún đậu mắm tôm</div></div><div class="menu-item-price">129.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Hải sản sốt Thái + bún, mắm nêm</div></div><div class="menu-item-price">239.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Cơm vắt nướng + mắm quẹt</div></div><div class="menu-item-price">79.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ốc Bươu xào sả ớt</div></div><div class="menu-item-price">85.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Chả ốc Mây</div></div><div class="menu-item-price">95.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Ốc bươu nhồi ống tre</div></div><div class="menu-item-price">85.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Chả giò cá lóc (nhỏ)</div></div><div class="menu-item-price">85.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Giò heo chiên giòn/hầm đu đủ</div></div><div class="menu-item-price">150.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Giò heo hầm đu đủ</div></div><div class="menu-item-price">230.000đ</div></div>
-      <div class="menu-item"><div><div class="menu-item-name">Chim sẻ rô ty</div></div><div class="menu-item-price">130.000₫</div></div>
-    </div>
-    </div>
-    
-    </div>
-    </div>
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-heorung">
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng xào sả ớt</div></div><div class="menu-item-price">105.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng xào lăn</div></div><div class="menu-item-price">105.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng nướng muối ớt</div></div><div class="menu-item-price">105.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng nướng giả cầy</div></div><div class="menu-item-price">119.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng nướng giấy bạc</div></div><div class="menu-item-price">119.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng rang tiêu</div></div><div class="menu-item-price">109.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng hấp sả</div></div><div class="menu-item-price">109.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng ram bắc</div></div><div class="menu-item-price">119.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng nhúng mẻ</div></div><div class="menu-item-price">169.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Heo rừng nhúng giấm</div></div><div class="menu-item-price">169.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ba chỉ nướng</div></div><div class="menu-item-price">85.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sườn heo xào chua ngọt</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sườn heo nướng ngũ vị</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Sườn heo nướng muối ớt</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ba chỉ luộc + bún mắm nêm</div></div><div class="menu-item-price">109.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Mẹt bún đậu mắm tôm</div></div><div class="menu-item-price">129.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bao tử hầm tiêu xanh</div></div><div class="menu-item-price">139.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bao tử hấp tiêu xanh</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bao tử xào sả ớt</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bao tử bát bửu</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Nấm - đậu hũ cuộn giấy bạc</div></div><div class="menu-item-price">179.000đ</div></div>
+        </div>
+      </div>
+
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-haugoi">
+          <div class="menu-item"><div><div class="menu-item-name">Hàu nướng phomai</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Hàu nướng mỡ hành</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Hàu đút lò</div></div><div class="menu-item-price">99.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Hàu mù tạt</div></div><div class="menu-item-price">149.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gỏi xoài cá cơm mồm</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gỏi chân gà rút xương</div></div><div class="menu-item-price">85.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gỏi chân gà cóc xoài</div></div><div class="menu-item-price">85.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gỏi hải sản</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gỏi bò bóp thấu</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gỏi Dông</div></div><div class="menu-item-price">120.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gỏi hoa chuối tôm thịt</div></div><div class="menu-item-price">109.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gỏi gà tre hoa chuối</div></div><div class="menu-item-price">225.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gỏi bò Thái Lan</div></div><div class="menu-item-price">119.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cơm chiên ớt xanh</div></div><div class="menu-item-price">55.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cơm chiên trứng</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cơm chiên dương châu</div></div><div class="menu-item-price">79.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cơm chiên cá mặn</div></div><div class="menu-item-price">65.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cơm chiên hải sản</div></div><div class="menu-item-price">89.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cơm chiên Mây đặc biệt</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cơm chiên bò trứng</div></div><div class="menu-item-price">119.000đ</div></div>
+        </div>
+      </div>
+
+      <div class="menu-page">
+        <div class="menu-panel menu-grid" id="tab-monmoi">
+          <div class="menu-item"><div><div class="menu-item-name">Bò 1 nắng chấm muối kiến</div></div><div class="menu-item-price">150.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà nướng ống tre (gà tre)</div></div><div class="menu-item-price">250.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Gà nướng ống tre (gà ta)</div></div><div class="menu-item-price">230.000đ/kg</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bạch tuộc nhúng mẻ</div></div><div class="menu-item-price">179.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bạch tuộc xông hơi</div></div><div class="menu-item-price">149.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Bún đậu mắm tôm</div></div><div class="menu-item-price">129.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Hải sản sốt Thái + bún, mắm nêm</div></div><div class="menu-item-price">239.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Cơm vắt nướng + mắm quẹt</div></div><div class="menu-item-price">79.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ốc Bươu xào sả ớt</div></div><div class="menu-item-price">85.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Chả ốc Mây</div></div><div class="menu-item-price">95.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Ốc bươu nhồi ống tre</div></div><div class="menu-item-price">85.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Chả giò cá lóc (nhỏ)</div></div><div class="menu-item-price">85.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Giò heo chiên giòn/hầm đu đủ</div></div><div class="menu-item-price">150.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Giò heo hầm đu đủ</div></div><div class="menu-item-price">230.000đ</div></div>
+          <div class="menu-item"><div><div class="menu-item-name">Chim sẻ rô ty</div></div><div class="menu-item-price">130.000đ</div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1428,66 +1693,30 @@
     <div class="gold-line reveal reveal-delay-1"></div>
   </div>
 
-  <!-- Marquee: không gian & món ăn (tất cả ảnh, cuộn trái → phải, chạm để dừng) -->
   <div class="marquee-wrap reveal reveal-delay-2">
     <div class="marquee-track" id="mq1">
-
-      <!-- Không gian quán -->
-      <div class="mq-item" data-src="https://i.ibb.co/SSyHpCG/img2.jpg">
-        <img src="https://i.ibb.co/SSyHpCG/img2.jpg" alt="Không gian MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/cS4kfyrW/img3.jpg">
-        <img src="https://i.ibb.co/cS4kfyrW/img3.jpg" alt="Không gian MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/Rd5HB5v/img5.jpg">
-        <img src="https://i.ibb.co/Rd5HB5v/img5.jpg" alt="Không gian MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/XTbBVtN/img6.jpg">
-        <img src="https://i.ibb.co/XTbBVtN/img6.jpg" alt="Không gian MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/kVXLW41d/img8.jpg">
-        <img src="https://i.ibb.co/kVXLW41d/img8.jpg" alt="Không gian MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/hRyYrhfj/img9.jpg">
-        <img src="https://i.ibb.co/hRyYrhfj/img9.jpg" alt="Không gian MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/Mxq6XY7B/img11.jpg">
-        <img src="https://i.ibb.co/Mxq6XY7B/img11.jpg" alt="Không gian MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/tfRWwk8/img12.jpg">
-        <img src="https://i.ibb.co/tfRWwk8/img12.jpg" alt="Không gian MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/DHLBqjJy/img13.jpg">
-        <img src="https://i.ibb.co/DHLBqjJy/img13.jpg" alt="Không gian MÂY FOOD" loading="lazy">
-      </div>
-
-      <!-- Món ăn -->
-      <div class="mq-item" data-src="https://i.ibb.co/TxgW0M66/img4.jpg">
-        <img src="https://i.ibb.co/TxgW0M66/img4.jpg" alt="Món ăn MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/PvtG1ZJL/img7.jpg">
-        <img src="https://i.ibb.co/PvtG1ZJL/img7.jpg" alt="Món ăn MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/s9bZ9rDZ/img10.jpg">
-        <img src="https://i.ibb.co/s9bZ9rDZ/img10.jpg" alt="Món ăn MÂY FOOD" loading="lazy">
-      </div>
-      <div class="mq-item" data-src="https://i.ibb.co/JJzfPdx/img14.jpg">
-        <img src="https://i.ibb.co/JJzfPdx/img14.jpg" alt="Món ăn MÂY FOOD" loading="lazy">
-      </div>
-
+      <div class="mq-item" data-src="https://i.ibb.co/SSyHpCG/img2.jpg"><img src="https://i.ibb.co/SSyHpCG/img2.jpg" alt="Không gian MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/cS4kfyrW/img3.jpg"><img src="https://i.ibb.co/cS4kfyrW/img3.jpg" alt="Không gian MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/Rd5HB5v/img5.jpg"><img src="https://i.ibb.co/Rd5HB5v/img5.jpg" alt="Không gian MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/XTbBVtN/img6.jpg"><img src="https://i.ibb.co/XTbBVtN/img6.jpg" alt="Không gian MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/kVXLW41d/img8.jpg"><img src="https://i.ibb.co/kVXLW41d/img8.jpg" alt="Không gian MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/hRyYrhfj/img9.jpg"><img src="https://i.ibb.co/hRyYrhfj/img9.jpg" alt="Không gian MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/Mxq6XY7B/img11.jpg"><img src="https://i.ibb.co/Mxq6XY7B/img11.jpg" alt="Không gian MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/tfRWwk8/img12.jpg"><img src="https://i.ibb.co/tfRWwk8/img12.jpg" alt="Không gian MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/DHLBqjJy/img13.jpg"><img src="https://i.ibb.co/DHLBqjJy/img13.jpg" alt="Không gian MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/TxgW0M66/img4.jpg"><img src="https://i.ibb.co/TxgW0M66/img4.jpg" alt="Món ăn MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/PvtG1ZJL/img7.jpg"><img src="https://i.ibb.co/PvtG1ZJL/img7.jpg" alt="Món ăn MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/s9bZ9rDZ/img10.jpg"><img src="https://i.ibb.co/s9bZ9rDZ/img10.jpg" alt="Món ăn MÂY FOOD" loading="lazy"></div>
+      <div class="mq-item" data-src="https://i.ibb.co/JJzfPdx/img14.jpg"><img src="https://i.ibb.co/JJzfPdx/img14.jpg" alt="Món ăn MÂY FOOD" loading="lazy"></div>
     </div>
   </div>
 </section>
 
 <!-- Lightbox -->
-<div id="lightbox">
-  <button id="lightbox-close">✕</button>
-  <img id="lightbox-img" src="" alt="">
+<div id="lightbox" aria-hidden="true">
+  <button type="button" id="lightbox-close" aria-label="Đóng ảnh">✕</button>
+  <img id="lightbox-img" src="" alt="Ảnh phóng to">
 </div>
-
-
-
-
 
 <!-- ===================== BOOKING ===================== -->
 <section id="booking">
@@ -1502,7 +1731,7 @@
           <svg width="20" height="20" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#0068FF"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="16" font-weight="bold" fill="white" font-family="Arial">Z</text></svg>
           <span>Thông tin sẽ được gửi tự động qua <strong>Zalo</strong> của quán — bạn chỉ cần bấm <strong>Gửi</strong> là xong!</span>
         </div>
-        <!-- CHỌN KHU VỰC BÊN CỦA AI -->
+
         <div style="margin-bottom:1.8rem;">
           <div class="seating-picker-label" style="margin-bottom:0.9rem;">
             Bạn muốn ngồi bên khu vực nào?
@@ -1528,7 +1757,6 @@
           </div>
         </div>
 
-        <!-- CHỌN CHÒI -->
         <div style="margin-bottom:1.5rem;">
           <div class="seating-picker-label">
             Bạn muốn ngồi ở chòi nào?
@@ -1549,14 +1777,14 @@
               </div>
             </div>
             <div>
-              <div class="seating-group-title">Chòi câu cá & nhóm vừa · 4 – 12 người</div>
+              <div class="seating-group-title">Chòi câu cá &amp; nhóm vừa · 4 – 12 người</div>
               <div class="choi-grid">
                 <div class="choi-card"><input type="radio" name="f-choi" id="fccf" value="Chòi câu cá"><label for="fccf"><span class="choi-name">🎣</span><span class="choi-name" style="font-size:0.82rem;">Câu Cá</span><span class="choi-cap">4–8 người</span><span class="choi-tag tag-river">🌊 Gần sông</span></label></div>
                 <div class="choi-card"><input type="radio" name="f-choi" id="fc6" value="C6"><label for="fc6"><span class="choi-name">C6</span><span class="choi-cap">tối đa 12 người</span><span class="choi-tag tag-river">🌊 Gần sông</span></label></div>
               </div>
             </div>
             <div>
-              <div class="seating-group-title">Nhóm lớn & đặc biệt</div>
+              <div class="seating-group-title">Nhóm lớn &amp; đặc biệt</div>
               <div class="choi-grid">
                 <div class="choi-card"><input type="radio" name="f-choi" id="fc10" value="C10"><label for="fc10"><span class="choi-name">C10</span><span class="choi-cap">35+ người</span><span class="choi-tag tag-large">★ Tiệc lớn</span><span class="choi-tag tag-river">🌊 Gần sông</span></label></div>
                 <div class="choi-card"><input type="radio" name="f-choi" id="fmetay" value="Chòi me tây"><label for="fmetay"><span class="choi-name">🌳</span><span class="choi-name" style="font-size:0.82rem;">Me Tây</span><span class="choi-cap">8–10 người</span><span class="choi-tag tag-special">✦ Đặc biệt</span><span class="choi-tag tag-river">🌊 Gần sông</span></label></div>
@@ -1571,35 +1799,57 @@
         </div>
 
         <div class="form-row">
-          <div class="form-group"><label>Họ và tên *</label><input type="text" id="f-name" placeholder="Nguyễn Văn A"></div>
-          <div class="form-group"><label>Số điện thoại *</label><input type="tel" id="f-phone" placeholder="09xxxxxxxx"></div>
+          <div class="form-group"><label for="f-name">Họ và tên *</label><input type="text" id="f-name" placeholder="Nguyễn Văn A"></div>
+          <div class="form-group"><label for="f-phone">Số điện thoại *</label><input type="tel" id="f-phone" placeholder="09xxxxxxxx"></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label>Số lượng khách</label><select id="f-guests"><option value="">Chọn số khách</option><option>1 – 2 người</option><option>3 – 5 người</option><option>6 – 10 người</option><option>11 – 20 người</option><option>Trên 20 người</option></select></div>
-          <div class="form-group"><label>Ngày đặt *</label><input type="date" id="f-date"></div>
+          <div class="form-group">
+            <label for="f-guests">Số lượng khách</label>
+            <select id="f-guests">
+              <option value="">Chọn số khách</option>
+              <option>1 – 2 người</option>
+              <option>3 – 5 người</option>
+              <option>6 – 10 người</option>
+              <option>11 – 20 người</option>
+              <option>Trên 20 người</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="f-date">Ngày đặt *</label><input type="date" id="f-date"></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label>Giờ đặt</label><select id="f-time"><option value="">Chọn giờ</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option></select></div>
+          <div class="form-group">
+            <label for="f-time">Giờ đặt</label>
+            <select id="f-time">
+              <option value="">Chọn giờ</option>
+              <option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option>
+              <option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option>
+              <option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option>
+              <option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option>
+              <option>19:00</option><option>19:30</option>
+            </select>
+          </div>
           <div class="form-group" style="justify-content:flex-end;padding-top:0.2rem;"><div class="form-note">⏰ Mở cửa 09:00 – 22:30 hàng ngày</div></div>
         </div>
-        <div class="form-group" style="margin-bottom:1.5rem;"><label>Ghi chú thêm</label><textarea id="f-note" placeholder="Yêu cầu đặc biệt, dị ứng thực phẩm, bàn đặc biệt..."></textarea></div>
-        <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:15px;background:linear-gradient(135deg,#0068FF,#2E90FF);color:#fff;box-shadow:0 4px 24px rgba(0,104,255,0.35);" onclick="submitBookingZalo(event)">💬 Gửi Đặt Bàn Qua Zalo</button>
+        <div class="form-group" style="margin-bottom:1.5rem;"><label for="f-note">Ghi chú thêm</label><textarea id="f-note" placeholder="Yêu cầu đặc biệt, dị ứng thực phẩm, bàn đặc biệt..."></textarea></div>
+        <button type="button" id="zaloBookingBtn" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:15px;background:linear-gradient(135deg,#0068FF,#2E90FF);color:#fff;box-shadow:0 4px 24px rgba(0,104,255,0.35);">💬 Gửi Đặt Bàn Qua Zalo</button>
         <div id="booking-success">🎉 Zalo đã mở! Vui lòng kiểm tra tin nhắn và nhấn <strong>Gửi</strong> để hoàn tất đặt bàn. Chúng tôi sẽ liên hệ xác nhận sớm nhất. Cảm ơn bạn đã chọn MÂY FOOD!</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== MAP (rv structure) ===================== -->
+<!-- ===================== MAP ===================== -->
 <section class="rv" id="map">
   <div class="khung">
     <div class="tieu-de">
       <div>
-        <h2><i data-lucide="map-pinned"></i> Bản đồ & chỉ đường</h2>
+        <h2>📍 Bản đồ &amp; chỉ đường</h2>
         <p>231 Phạm Ngũ Lão, Bảo An, Khánh Hòa, Việt Nam</p>
       </div>
     </div>
-    <div class="map-box" id="map-container"><iframe src="https://www.google.com/maps?q=11.589583,108.961657&z=16&output=embed" width="100%" height="380" style="border:0;border-radius:12px" allowfullscreen loading="lazy"></iframe></div>
+    <div class="map-box" id="map-container">
+      <iframe src="https://www.google.com/maps?q=11.589583,108.961657&z=16&output=embed" width="100%" height="380" style="border:0;border-radius:12px" allowfullscreen loading="lazy"></iframe>
+    </div>
     <div class="trong" id="map-empty" style="display:none">
       <p><a href="https://www.google.com/maps/place/Nh%C3%A0+h%C3%A0ng+May+food/data=!4m7!3m6!1s0x3170d11ae558417b:0xd160718dcc8e808!8m2!3d11.5895827!4d108.9616565!16s%2Fg%2F11qldnqkm6!19sChIJe0FY5RrRcDERCOjI3BgHFg0?authuser=0&hl=vi&rclk=1" target="_blank" rel="noopener" style="color:var(--gold);font-weight:900">Mở Google Maps</a></p>
     </div>
@@ -1614,8 +1864,8 @@
     <div class="gold-line center reveal reveal-delay-1"></div>
     <div class="contact-grid">
       <div class="contact-card reveal"><div class="contact-icon">📞</div><div class="contact-label">Hotline (Anh Hưng)</div><a href="tel:0907977438" class="contact-value">0907 977 438</a></div>
-      <div class="contact-card reveal reveal-delay-1"><div class="contact-icon">💬</div><div class="contact-label">Zalo (Chị Dung)</div><a href="https://zalo.me/0984140243" target="_blank" class="contact-value">0984 140 243</a></div>
-      <div class="contact-card reveal reveal-delay-2"><div class="contact-icon">🎵</div><div class="contact-label">TikTok</div><a href="https://www.tiktok.com/@mayfoodninhthuan2024" target="_blank" class="contact-value">@mayfoodninhthuan2024</a></div>
+      <div class="contact-card reveal reveal-delay-1"><div class="contact-icon">💬</div><div class="contact-label">Zalo (Chị Dung)</div><a href="https://zalo.me/0984140243" target="_blank" rel="noopener" class="contact-value">0984 140 243</a></div>
+      <div class="contact-card reveal reveal-delay-2"><div class="contact-icon">🎵</div><div class="contact-label">TikTok</div><a href="https://www.tiktok.com/@mayfoodninhthuan2024" target="_blank" rel="noopener" class="contact-value">@mayfoodninhthuan2024</a></div>
     </div>
   </div>
 </section>
@@ -1624,32 +1874,77 @@
   <div class="footer-logo">MÂY FOOD</div>
   <div class="footer-slogan">Nhậu Chill · Mồi Ngon · Giá Hợp Lý</div>
   <hr class="footer-divider">
-  <div class="footer-copy">© 2025 MÂY FOOD – 231 Phạm Ngũ Lão, Bảo An, Khánh Hòa. All rights reserved.</div>
+  <div class="footer-copy" id="footer-copy">© 2026 MÂY FOOD – 231 Phạm Ngũ Lão, Bảo An, Khánh Hòa. All rights reserved.</div>
 </footer>
 
 <div class="floating-actions">
   <div class="fab-wrap"><span class="fab-label">Gọi điện</span><a href="tel:0907977438" class="fab fab-phone" title="Gọi điện">📞</a></div>
-  <div class="fab-wrap"><span class="fab-label">Zalo</span><a href="https://zalo.me/0984140243" target="_blank" class="fab fab-zalo" title="Zalo"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="20" fill="#0068FF"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="14" font-weight="bold" fill="white" font-family="Arial">Z</text></svg></a></div>
-  <div class="fab-wrap"><span class="fab-label">TikTok</span><a href="https://www.tiktok.com/@mayfoodninhthuan2024" target="_blank" class="fab" style="background:linear-gradient(135deg,#010101,#69C9D0);color:#fff;" title="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.79 1.52V6.75a4.85 4.85 0 0 1-1.02-.06z"/></svg></a></div>
+  <div class="fab-wrap"><span class="fab-label">Zalo</span><a href="https://zalo.me/0984140243" target="_blank" rel="noopener" class="fab fab-zalo" title="Zalo"><svg width="22" height="22" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="20" fill="#0068FF"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="14" font-weight="bold" fill="white" font-family="Arial">Z</text></svg></a></div>
 </div>
 
 <script>
-  // NAV SCROLL
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+(function () {
+  'use strict';
 
-  // HAMBURGER
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => { hamburger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
-  document.querySelectorAll('.mobile-link').forEach(a => { a.addEventListener('click', () => { hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); }); });
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const pad = (n) => String(n).padStart(2, '0');
 
-  // MENU TABS + SWIPE TRANG (mỗi nhóm món là 1 trang, vuốt ngang = lật trang)
-  const menuTabsEl       = document.getElementById('menu-tabs');
-  const menuSwipeHint    = document.querySelector('.menu-swipe-hint');
-  const menuPagesEl      = document.getElementById('menu-pages-viewport');
-  const allTabs          = Array.from(document.querySelectorAll('.menu-tab'));
-  const allPages         = Array.from(document.querySelectorAll('.menu-page'));
+  // Cập nhật năm bản quyền tự động
+  const footerCopy = $('#footer-copy');
+  if (footerCopy) {
+    const yr = new Date().getFullYear();
+    footerCopy.textContent = `© ${yr} MÂY FOOD – 231 Phạm Ngũ Lão, Bảo An, Khánh Hòa. All rights reserved.`;
+  }
+
+  // ===================== NAVBAR & MOBILE MENU =====================
+  const navbar = $('#navbar');
+  window.addEventListener('scroll', () => {
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  const hamburger = $('#hamburger');
+  const mobileMenu = $('#mobileMenu');
+  function toggleMobileMenu(forceState) {
+    if (!hamburger || !mobileMenu) return;
+    const next = typeof forceState === 'boolean' ? forceState : !mobileMenu.classList.contains('open');
+    hamburger.classList.toggle('open', next);
+    mobileMenu.classList.toggle('open', next);
+  }
+  if (hamburger) {
+    hamburger.addEventListener('click', () => toggleMobileMenu());
+    hamburger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleMobileMenu();
+      }
+    });
+  }
+  $$('.mobile-link').forEach((a) => {
+    a.addEventListener('click', () => toggleMobileMenu(false));
+  });
+
+  const navLinks = $$('.nav-links a');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        const id = en.target.id;
+        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  navLinks.forEach((a) => {
+    const href = a.getAttribute('href');
+    const sec = href ? $(href) : null;
+    if (sec) navObserver.observe(sec);
+  });
+
+  // ===================== MENU TABS & SWIPE PAGES =====================
+  const menuTabsEl = $('#menu-tabs');
+  const menuSwipeHint = $('.menu-swipe-hint');
+  const menuPagesEl = /** @type {HTMLElement | null} */ ($('#menu-pages-viewport'));
+  const allTabs = /** @type {HTMLElement[]} */ ($$('.menu-tab'));
+  const allPages = /** @type {HTMLElement[]} */ ($$('.menu-page'));
 
   function centerActiveTab(tab, smooth = true) {
     if (!tab || !menuTabsEl) return;
@@ -1657,22 +1952,19 @@
     menuTabsEl.scrollTo({ left: target, behavior: smooth ? 'smooth' : 'auto' });
   }
 
+  function updateViewportHeight(idx) {
+    if (!menuPagesEl || menuPagesEl.classList.contains('search-mode')) return;
+    const page = allPages[idx];
+    if (page) menuPagesEl.style.height = page.offsetHeight + 'px';
+  }
+
   function setActiveByIndex(idx, { centerTab = true } = {}) {
+    if (idx < 0 || idx >= allTabs.length) return;
     allTabs.forEach((t, i) => t.classList.toggle('active', i === idx));
     if (centerTab) centerActiveTab(allTabs[idx]);
     updateViewportHeight(idx);
   }
 
-  // Đặt chiều cao khung lật trang đúng bằng chiều cao của trang đang hiển thị,
-  // tránh việc flexbox tự kéo dài theo trang dài nhất (gây dư khoảng đen + giật hình khi vuốt)
-  function updateViewportHeight(idx) {
-    if (!menuPagesEl) return;
-    const page = allPages[idx];
-    if (!page) return;
-    menuPagesEl.style.height = page.offsetHeight + 'px';
-  }
-
-  // Bấm tab -> lật trang tới đúng nhóm món
   allTabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => {
       setActiveByIndex(idx);
@@ -1683,26 +1975,28 @@
     });
   });
 
-  // Vuốt ngang xong -> tự nhận diện trang đang xem -> active tab tương ứng
   if (menuPagesEl) {
-    let swipeScrollTimer = null;
+    let swipeTimer;
     menuPagesEl.addEventListener('scroll', () => {
-      clearTimeout(swipeScrollTimer);
-      swipeScrollTimer = setTimeout(() => {
-        const viewportCenter = menuPagesEl.scrollLeft + (menuPagesEl.clientWidth / 2);
+      if (menuPagesEl.classList.contains('search-mode')) return;
+      window.clearTimeout(swipeTimer);
+      swipeTimer = window.setTimeout(() => {
+        const vpCenter = menuPagesEl.scrollLeft + (menuPagesEl.clientWidth / 2);
         let closestIdx = 0;
         let closestDist = Infinity;
         allPages.forEach((page, i) => {
           const pageCenter = page.offsetLeft - menuPagesEl.offsetLeft + (page.clientWidth / 2);
-          const dist = Math.abs(pageCenter - viewportCenter);
-          if (dist < closestDist) { closestDist = dist; closestIdx = i; }
+          const dist = Math.abs(pageCenter - vpCenter);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIdx = i;
+          }
         });
         setActiveByIndex(closestIdx, { centerTab: true });
       }, 80);
     }, { passive: true });
   }
 
-  // Ẩn gợi ý "vuốt để xem thêm" ngay khi người dùng đã tương tác (kéo tab hoặc lật trang món)
   if (menuSwipeHint) {
     let hintHidden = false;
     const hideHint = () => {
@@ -1710,219 +2004,600 @@
       hintHidden = true;
       menuSwipeHint.style.transition = 'opacity 0.4s ease';
       menuSwipeHint.style.opacity = '0';
-      setTimeout(() => { menuSwipeHint.style.display = 'none'; }, 400);
+      window.setTimeout(() => { if (menuSwipeHint) menuSwipeHint.style.display = 'none'; }, 400);
     };
-    if (menuTabsEl) {
-      menuTabsEl.addEventListener('scroll', hideHint, { passive: true });
-      menuTabsEl.addEventListener('touchstart', hideHint, { passive: true });
-    }
-    if (menuPagesEl) {
-      menuPagesEl.addEventListener('touchstart', hideHint, { passive: true });
-      menuPagesEl.addEventListener('scroll', hideHint, { passive: true });
-    }
+    [menuTabsEl, menuPagesEl].forEach((el) => {
+      if (!el) return;
+      el.addEventListener('scroll', hideHint, { passive: true });
+      el.addEventListener('touchstart', hideHint, { passive: true });
+    });
   }
 
-  // Center tab "Đặc biệt" ngay từ đầu (không cần chờ resize)
-  window.addEventListener('load', () => {
-    centerActiveTab(allTabs[0], false);
-    updateViewportHeight(0);
-  });
-  window.addEventListener('resize', () => {
-    const activeIdx = allTabs.findIndex(t => t.classList.contains('active'));
-    updateViewportHeight(activeIdx >= 0 ? activeIdx : 0);
-  });
-
-  // MENU SEARCH
-  const menuSearchInput = document.getElementById('menu-search');
-  const menuSearchClear = document.getElementById('menu-search-clear');
-  const menuSearchInfo  = document.getElementById('menu-search-info');
-  const menuToggleWrap  = document.querySelector('.menu-toggle-wrap');
-  const allMenuItems    = document.querySelectorAll('.menu-item');
-
-  function normalizeVN(str) {
-    return str.toLowerCase()
-      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/đ/g, 'd');
+  if ('ResizeObserver' in window && menuPagesEl) {
+    let roTimer;
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(roTimer);
+      roTimer = window.setTimeout(() => {
+        const activeIdx = allTabs.findIndex((t) => t.classList.contains('active'));
+        updateViewportHeight(activeIdx >= 0 ? activeIdx : 0);
+      }, 80);
+    });
+    allPages.forEach((p) => ro.observe(p));
   }
+
+  // ===================== MENU SEARCH =====================
+  const searchInput = /** @type {HTMLInputElement | null} */ ($('#menu-search'));
+  const searchClear = $('#menu-search-clear');
+  const searchInfo = $('#menu-search-info');
+  const menuToggleWrap = /** @type {HTMLElement | null} */ ($('.menu-toggle-wrap'));
+  const allMenuItems = $$('.menu-item');
+
+  const normVN = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 
   function applyMenuSearch() {
-    const raw = menuSearchInput.value.trim();
-    const query = normalizeVN(raw);
-    menuSearchClear.classList.toggle('show', raw.length > 0);
+    if (!searchInput || !menuPagesEl) return;
+    const raw = searchInput.value.trim();
+    const q = normVN(raw);
+    if (searchClear) searchClear.classList.toggle('show', raw.length > 0);
 
-    if (!query) {
-      // Khôi phục giao diện lật trang bình thường
-      menuToggleWrap.style.display = '';
+    if (!q) {
+      if (menuToggleWrap) menuToggleWrap.style.display = '';
       menuPagesEl.classList.remove('search-mode');
-      menuSearchInfo.classList.remove('show');
-      allMenuItems.forEach(item => item.classList.remove('search-hidden'));
-      const activeIdx = allTabs.findIndex(t => t.classList.contains('active'));
+      allMenuItems.forEach((item) => item.classList.remove('search-hidden'));
+      allPages.forEach((p) => p.classList.remove('search-empty'));
+      if (searchInfo) {
+        searchInfo.classList.remove('show');
+        searchInfo.textContent = '';
+      }
+      const activeIdx = allTabs.findIndex((t) => t.classList.contains('active'));
       updateViewportHeight(activeIdx >= 0 ? activeIdx : 0);
       return;
     }
 
-    // Chế độ tìm kiếm: hiện toàn bộ món theo chiều dọc, lọc theo từ khóa
-    menuToggleWrap.style.display = 'none';
+    if (menuToggleWrap) menuToggleWrap.style.display = 'none';
     menuPagesEl.classList.add('search-mode');
     menuPagesEl.style.height = 'auto';
+
     let matchCount = 0;
-    allMenuItems.forEach(item => {
+    allMenuItems.forEach((item) => {
       const nameEl = item.querySelector('.menu-item-name');
       const noteEl = item.querySelector('.menu-item-note');
-      const text = normalizeVN((nameEl ? nameEl.textContent : '') + ' ' + (noteEl ? noteEl.textContent : ''));
-      if (text.includes(query)) {
-        item.classList.remove('search-hidden');
-        matchCount++;
-      } else {
-        item.classList.add('search-hidden');
-      }
+      const text = normVN(`${nameEl ? nameEl.textContent || '' : ''} ${noteEl ? noteEl.textContent || '' : ''}`);
+      const hit = text.includes(q);
+      item.classList.toggle('search-hidden', !hit);
+      if (hit) matchCount++;
     });
 
-    menuSearchInfo.classList.add('show');
-    if (matchCount === 0) {
-      menuSearchInfo.innerHTML = `Không tìm thấy món nào khớp với "<strong>${raw}</strong>".`;
-    } else {
-      menuSearchInfo.innerHTML = `Tìm thấy <strong>${matchCount}</strong> món khớp với "<strong>${raw}</strong>".`;
+    allPages.forEach((p) => {
+      p.classList.toggle('search-empty', !p.querySelector('.menu-item:not(.search-hidden)'));
+    });
+
+    if (searchInfo) {
+      searchInfo.classList.add('show');
+      searchInfo.textContent = matchCount
+        ? `Tìm thấy ${matchCount} món khớp với “${raw}”.`
+        : `Không tìm thấy món nào khớp với “${raw}”.`;
     }
   }
 
-  menuSearchInput.addEventListener('input', applyMenuSearch);
-  menuSearchClear.addEventListener('click', () => {
-    menuSearchInput.value = '';
-    applyMenuSearch();
-    menuSearchInput.focus();
-  });
-
-
-  
-
-  // BOOKING ZALO – ngẫu nhiên, ưu tiên chị Dung (70%)
-  const ZALO_STAFF = [
-    { name: 'Chị Dung', phone: '0984140243', weight: 70 },
-    { name: 'Anh Hưng', phone: '0907977438', weight: 30 }
-  ];
-  function pickZaloStaff() {
-    const rand = Math.random() * 100;
-    let cumulative = 0;
-    for (const staff of ZALO_STAFF) {
-      cumulative += staff.weight;
-      if (rand < cumulative) return staff;
-    }
-    return ZALO_STAFF[0];
-  }
-  function submitBookingZalo(event) {
-    event.preventDefault();
-    const name   = document.getElementById('f-name').value.trim();
-    const phone  = document.getElementById('f-phone').value.trim();
-    const guests = document.getElementById('f-guests').value;
-    const date   = document.getElementById('f-date').value;
-    const time   = document.getElementById('f-time').value;
-    const note   = document.getElementById('f-note').value.trim();
-    const choiEl = document.querySelector('input[name="f-choi"]:checked');
-    const choi   = choiEl ? choiEl.value : 'Chưa chọn';
-    const khuEl  = document.querySelector('input[name="f-khu"]:checked');
-    const khu    = khuEl ? khuEl.value : 'Chưa chọn';
-    if (!name || !phone || !date) { alert('Vui lòng điền đầy đủ họ tên, số điện thoại và ngày đặt.'); return; }
-    const [y, m, d] = date.split('-');
-    const dateFormatted = `${d}/${m}/${y}`;
-    const staff = pickZaloStaff();
-    const message = `✨ ĐẶT BÀN MỚI - MÂY FOOD ✨\n━━━━━━━━━━━━━━━━━━━━━━━━━\n👤 Họ tên    : ${name}\n📞 Điện thoại: ${phone}\n👥 Số khách  : ${guests || 'Chưa chọn'}\n🏘️ Khu vực  : ${khu}\n🛖 Chòi muốn : ${choi}\n📅 Ngày đặt  : ${dateFormatted}\n⏰ Giờ đến   : ${time || 'Chưa chọn'}\n📝 Ghi chú   : ${note || 'Không có'}\n━━━━━━━━━━━━━━━━━━━━━━━━━\n📍 231 Phạm Ngũ Lão, Bảo An, Khánh Hòa\n🕓 Mở cửa: 09:00 – 22:30 hàng ngày`;
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(message).catch(e=>console.log(e));
-    else { const ta = document.createElement("textarea"); ta.value = message; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
-    window.open(`https://zalo.me/${staff.phone}?text=${encodeURIComponent(message)}`, '_blank');
-    const successBox = document.getElementById('booking-success');
-    successBox.innerHTML = `🎉 Đã sao chép thông tin & mở Zalo ${staff.name}! Nếu ô chat trống, hãy dán (Paste) tin nhắn và gửi.`;
-    successBox.style.display = 'block';
-    successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    ['f-name','f-phone','f-guests','f-date','f-time','f-note'].forEach(id => { const el = document.getElementById(id); if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = ''; });
-    document.querySelectorAll('input[name="f-choi"]').forEach(r => r.checked = false);
-    document.querySelectorAll('input[name="f-khu"]').forEach(r => r.checked = false);
-    setTimeout(() => successBox.style.display = 'none', 10000);
+  if (searchInput) searchInput.addEventListener('input', applyMenuSearch);
+  if (searchClear) {
+    searchClear.addEventListener('click', () => {
+      if (!searchInput) return;
+      searchInput.value = '';
+      applyMenuSearch();
+      searchInput.focus();
+    });
   }
 
-  
+  // ===================== MARQUEE & LIGHTBOX =====================
+  const lightboxEl = $('#lightbox');
+  const lightboxImgEl = /** @type {HTMLImageElement | null} */ ($('#lightbox-img'));
+  const lightboxCloseBtn = $('#lightbox-close');
 
-  
-  // Duplicate marquee items for seamless loop
-  document.querySelectorAll('.marquee-track').forEach(track => {
-    const clone = track.innerHTML;
-    track.innerHTML += clone;
-  });
-
-  // Touch-to-pause: chạm vào ảnh → dừng; bỏ tay → cuộn tiếp
-  document.querySelectorAll('.mq-item').forEach(item => {
-    const track = item.closest('.marquee-track');
-
-    // Touch events (mobile)
-    item.addEventListener('touchstart', (e) => {
-      track.classList.add('paused');
-      item.classList.add('touch-active');
-    }, { passive: true });
-
-    item.addEventListener('touchend', () => {
-      track.classList.remove('paused');
-      item.classList.remove('touch-active');
-    });
-
-    item.addEventListener('touchcancel', () => {
-      track.classList.remove('paused');
-      item.classList.remove('touch-active');
-    });
-
-    // Click/tap để mở lightbox (chỉ khi không kéo)
-    item.addEventListener('click', () => {
-      openLightbox(item);
-    });
-  });
-
-  // Lightbox
   function openLightbox(el) {
-    const src = el.dataset.src || el.querySelector('img').src;
-    document.getElementById('lightbox-img').src = src;
-    document.getElementById('lightbox').classList.add('open');
+    const imgEl = /** @type {HTMLImageElement | null} */ (el.querySelector('img'));
+    const src = el.dataset.src || (imgEl ? imgEl.src : '');
+    if (!src || !lightboxEl || !lightboxImgEl) return;
+    lightboxImgEl.src = src;
+    lightboxEl.classList.add('open');
+    lightboxEl.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
-  document.getElementById('lightbox-close').addEventListener('click', () => {
-    document.getElementById('lightbox').classList.remove('open');
+
+  function closeLightbox() {
+    if (!lightboxEl) return;
+    lightboxEl.classList.remove('open');
+    lightboxEl.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+  }
+
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+  if (lightboxEl) {
+    lightboxEl.addEventListener('click', (ev) => {
+      if (ev.target === lightboxEl) closeLightbox();
+    });
+  }
+
+  $$('.marquee-track').forEach((track) => {
+    const originals = Array.from(track.children);
+    originals.forEach((node) => track.appendChild(node.cloneNode(true)));
   });
-  document.getElementById('lightbox').addEventListener('click', function(e) {
-    if (e.target === this) { this.classList.remove('open'); document.body.style.overflow = ''; }
+
+  $$('.mq-item').forEach((item) => {
+    const htmlItem = /** @type {HTMLElement} */ (item);
+    const track = htmlItem.closest('.marquee-track');
+    htmlItem.addEventListener('touchstart', () => {
+      if (track) track.classList.add('paused');
+      htmlItem.classList.add('touch-active');
+    }, { passive: true });
+    ['touchend', 'touchcancel'].forEach((evt) => {
+      htmlItem.addEventListener(evt, () => {
+        if (track) track.classList.remove('paused');
+        htmlItem.classList.remove('touch-active');
+      });
+    });
+    htmlItem.addEventListener('click', () => openLightbox(htmlItem));
   });
 
-  // SCROLL REVEAL
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (lightboxEl && lightboxEl.classList.contains('open')) closeLightbox();
+    if (mobileMenu && mobileMenu.classList.contains('open')) toggleMobileMenu(false);
+  });
 
-  // DATE MIN
-  const dateInput = document.getElementById('f-date');
-  const today = new Date().toISOString().split('T')[0];
-  dateInput.min = today;
+  // ===================== BOOKING ZALO & DATE/TIME SLOTS =====================
+  const STAFF = {
+    'Bên anh Hưng': { name: 'Anh Hưng', phone: '0907977438' },
+    'Bên chị Dung': { name: 'Chị Dung', phone: '0984140243' }
+  };
 
-  // YEARS/DAYS OPEN SINCE 20/06/2019
-  (function() {
-    const openDate = new Date(2019, 5, 20); // 20/06/2019
+  function pickDefaultStaff() {
+    return Math.random() < 0.7 ? STAFF['Bên chị Dung'] : STAFF['Bên anh Hưng'];
+  }
+
+  const dateInput = /** @type {HTMLInputElement | null} */ ($('#f-date'));
+  const timeSelect = /** @type {HTMLSelectElement | null} */ ($('#f-time'));
+
+  function getTodayISO() {
+    const now = new Date();
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }
+
+  function refreshTimeSlots() {
+    if (!dateInput || !timeSelect) return;
+    const prevVal = timeSelect.value;
+    const now = new Date();
+    const curMinutes = now.getHours() * 60 + now.getMinutes();
+    const isToday = dateInput.value === getTodayISO();
+
+    timeSelect.innerHTML = '<option value="">Chọn giờ</option>';
+    for (let m = 660; m <= 1290; m += 30) {
+      const opt = document.createElement('option');
+      const label = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+      opt.value = label;
+      opt.textContent = label;
+      opt.disabled = isToday && m <= curMinutes;
+      timeSelect.appendChild(opt);
+    }
+    if (Array.from(timeSelect.options).some((o) => o.value === prevVal && !o.disabled)) {
+      timeSelect.value = prevVal;
+    }
+  }
+
+  if (dateInput && timeSelect) {
+    dateInput.min = getTodayISO();
+    refreshTimeSlots();
+    dateInput.addEventListener('change', refreshTimeSlots);
+  }
+
+  const zaloBtn = $('#zaloBookingBtn');
+  if (zaloBtn) {
+    zaloBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const valOf = (id) => {
+        const el = /** @type {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null} */ ($('#' + id));
+        return (el && el.value ? el.value : '').trim();
+      };
+
+      const name = valOf('f-name');
+      const phone = valOf('f-phone').replace(/[\s.\-]/g, '');
+      const date = valOf('f-date');
+
+      ['f-name', 'f-phone', 'f-date'].forEach((id) => {
+        const el = $('#' + id);
+        if (el) el.classList.remove('err');
+      });
+
+      const invalidIds = [];
+      if (!name) invalidIds.push('f-name');
+      if (!/^(0|\+84)\d{9}$/.test(phone)) invalidIds.push('f-phone');
+      if (!date) invalidIds.push('f-date');
+
+      if (invalidIds.length) {
+        invalidIds.forEach((id) => {
+          const el = $('#' + id);
+          if (el) el.classList.add('err');
+        });
+        const firstErr = /** @type {HTMLElement | null} */ ($('#' + invalidIds[0]));
+        if (firstErr) firstErr.focus();
+        return;
+      }
+
+      const pickRadio = (groupName) => {
+        const checked = /** @type {HTMLInputElement | null} */ ($(`input[name="${groupName}"]:checked`));
+        return checked ? checked.value : 'Chưa chọn';
+      };
+
+      const khu = pickRadio('f-khu');
+      const choi = pickRadio('f-choi');
+      const staff = STAFF[khu] || pickDefaultStaff();
+      const [y, m, d] = date.split('-');
+      const message =
+        `✨ ĐẶT BÀN MỚI - MÂY FOOD ✨\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `👤 Họ tên    : ${name}\n` +
+        `📞 Điện thoại: ${phone}\n` +
+        `👥 Số khách  : ${valOf('f-guests') || 'Chưa chọn'}\n` +
+        `🏘️ Khu vực  : ${khu}\n` +
+        `🛖 Chòi muốn : ${choi}\n` +
+        `📅 Ngày đặt  : ${d}/${m}/${y}\n` +
+        `⏰ Giờ đến   : ${valOf('f-time') || 'Chưa chọn'}\n` +
+        `📝 Ghi chú   : ${valOf('f-note') || 'Không có'}\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `📍 231 Phạm Ngũ Lão, Bảo An, Khánh Hòa\n` +
+        `🕓 Mở cửa: 09:00 – 22:30 hàng ngày`;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(message).catch(() => {});
+      }
+      window.open(`https://zalo.me/${staff.phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+
+      const successBox = /** @type {HTMLElement | null} */ ($('#booking-success'));
+      if (successBox) {
+        successBox.textContent = `🎉 Đã sao chép thông tin & mở Zalo ${staff.name}! Nếu ô chat trống, hãy dán (Paste) tin nhắn rồi bấm Gửi.`;
+        successBox.style.display = 'block';
+        successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        window.setTimeout(() => { successBox.style.display = 'none'; }, 10000);
+      }
+
+      ['f-name', 'f-phone', 'f-guests', 'f-date', 'f-time', 'f-note'].forEach((id) => {
+        const el = /** @type {HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null} */ ($('#' + id));
+        if (el) el.value = '';
+      });
+      $$('input[name="f-choi"], input[name="f-khu"]').forEach((r) => {
+        /** @type {HTMLInputElement} */ (r).checked = false;
+      });
+      refreshTimeSlots();
+    });
+  }
+
+  // ===================== SCROLL REVEAL & YEARS OPEN =====================
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  $$('.reveal').forEach((el) => revealObserver.observe(el));
+
+  const yearsEl = $('#years-open');
+  if (yearsEl) {
+    const openDate = new Date(2019, 5, 20);
     const now = new Date();
     let years = now.getFullYear() - openDate.getFullYear();
     let months = now.getMonth() - openDate.getMonth();
     let days = now.getDate() - openDate.getDate();
     if (days < 0) {
       months -= 1;
-      const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
-      days += prevMonth.getDate();
+      days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
     }
     if (months < 0) {
       years -= 1;
       months += 12;
     }
-    const el = document.getElementById('years-open');
-    let text = '';
-    if (years > 0) text += years + ' năm ';
-    if (months > 0) text += months + ' tháng ';
-    text += days + ' ngày';
-    el.textContent = text.trim();
-  })();
+    const parts = [];
+    if (years > 0) parts.push(`${years} năm`);
+    if (months > 0) parts.push(`${months} tháng`);
+    parts.push(`${days} ngày`);
+    yearsEl.textContent = parts.join(' ');
+  }
+
+  // ===================== DECORATIONS (LỒNG ĐÈN & LÌ XÌ RƠI MẶC ĐỊNH) =====================
+  const prefersReducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const leavesLayer = $('#dq-leaves-layer');
+  const tetLayer = $('#dq-tet-layer');
+
+  const LEAVES_CONFIG = {
+    bodyClass: 'dq-leaves-enabled',
+    desktopMax: 65, tabletMax: 42, mobileMax: 22,
+    minSize: 12, maxSize: 25, minDuration: 8, maxDuration: 18,
+    glyphs: ['🍂', '🍁', '🍃'],
+    colors: ['#F2C94C', '#F2994A', '#EB5757', '#D97706', '#C88A5B']
+  };
+
+  const TET_CONFIG = {
+    bodyClass: 'dq-tet-enabled',
+    desktopMax: 26, tabletMax: 18, mobileMax: 12,
+    minSize: 16, maxSize: 26, minDuration: 9, maxDuration: 18,
+    symbols: ['🧧', '🧧', '🧧', '🌼', '🌸']
+  };
+
+  const randRange = (min, max) => Math.random() * (max - min) + min;
+  const pickRand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  function getCountByWidth(cfg) {
+    const w = window.innerWidth || 1024;
+    if (w <= 600) return cfg.mobileMax;
+    if (w <= 1024) return cfg.tabletMax;
+    return cfg.desktopMax;
+  }
+
+  function styleLeafItem(el) {
+    el.textContent = pickRand(LEAVES_CONFIG.glyphs);
+    el.style.left = randRange(0, 98).toFixed(2) + '%';
+    el.style.fontSize = randRange(LEAVES_CONFIG.minSize, LEAVES_CONFIG.maxSize).toFixed(1) + 'px';
+    el.style.opacity = randRange(0.35, 0.92).toFixed(2);
+    el.style.color = pickRand(LEAVES_CONFIG.colors);
+    el.style.filter = `hue-rotate(${randRange(-12, 16).toFixed(0)}deg) saturate(${randRange(0.9, 1.25).toFixed(2)})`;
+    el.style.setProperty('--dq-sway', (randRange(18, 46) * (Math.random() > 0.5 ? 1 : -1)).toFixed(0) + 'px');
+    el.style.animationDuration = `${randRange(LEAVES_CONFIG.minDuration, LEAVES_CONFIG.maxDuration).toFixed(2)}s, ${randRange(3.2, 6.8).toFixed(2)}s`;
+    el.style.animationDelay = `${randRange(-LEAVES_CONFIG.maxDuration, 0).toFixed(2)}s, ${randRange(-3, 0).toFixed(2)}s`;
+  }
+
+  function syncLeavesLayer() {
+    if (!leavesLayer) return;
+    if (prefersReducedMotion || !document.body.classList.contains(LEAVES_CONFIG.bodyClass)) {
+      leavesLayer.innerHTML = '';
+      return;
+    }
+    const target = getCountByWidth(LEAVES_CONFIG);
+    const frag = document.createDocumentFragment();
+    while (leavesLayer.children.length + frag.childNodes.length < target) {
+      const el = document.createElement('span');
+      el.className = 'dq-leaf-item';
+      styleLeafItem(el);
+      frag.appendChild(el);
+    }
+    if (frag.childNodes.length) leavesLayer.appendChild(frag);
+    while (leavesLayer.children.length > target && leavesLayer.lastChild) {
+      leavesLayer.removeChild(leavesLayer.lastChild);
+    }
+  }
+
+  function syncTetLayer() {
+    if (!tetLayer) return;
+    if (prefersReducedMotion || !document.body.classList.contains(TET_CONFIG.bodyClass)) {
+      tetLayer.innerHTML = '';
+      return;
+    }
+    const target = getCountByWidth(TET_CONFIG);
+    tetLayer.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    const bandWidth = 94 / Math.max(target, 1);
+    for (let i = 0; i < target; i++) {
+      const el = document.createElement('span');
+      el.className = 'dq-tet-item';
+      el.textContent = TET_CONFIG.symbols[i % TET_CONFIG.symbols.length];
+      el.style.left = Math.min(96, Math.max(1, i * bandWidth + randRange(0.5, bandWidth * 0.75))).toFixed(2) + '%';
+      el.style.fontSize = randRange(TET_CONFIG.minSize, TET_CONFIG.maxSize).toFixed(1) + 'px';
+      el.style.opacity = randRange(0.65, 0.95).toFixed(2);
+      el.style.setProperty('--dq-tet-sway', (randRange(14, 34) * (i % 2 === 0 ? 1 : -1)).toFixed(0) + 'px');
+      el.style.animationDuration = `${randRange(TET_CONFIG.minDuration, TET_CONFIG.maxDuration).toFixed(2)}s, ${randRange(3.8, 7.2).toFixed(2)}s`;
+      el.style.animationDelay = `${randRange(-TET_CONFIG.maxDuration, 0).toFixed(2)}s, ${randRange(-3, 0).toFixed(2)}s`;
+      frag.appendChild(el);
+    }
+    tetLayer.appendChild(frag);
+  }
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      syncLeavesLayer();
+      syncTetLayer();
+    }, 200);
+  }, { passive: true });
+
+  function setEffectState(type, enabled) {
+    const val = Boolean(enabled);
+    if (type === 'lanterns') {
+      document.body.classList.toggle('dq-lanterns-enabled', val);
+    } else if (type === 'leaves') {
+      document.body.classList.toggle('dq-leaves-enabled', val);
+      syncLeavesLayer();
+    } else if (type === 'tet') {
+      document.body.classList.toggle('dq-tet-enabled', val);
+      syncTetLayer();
+    }
+  }
+
+  // ===================== SỰ KIỆN VIỆT NAM (TẾT NGUYÊN ĐÁN 7 NGÀY TẾT) =====================
+  const FIXED_SOLAR_EVENTS = [
+    { id: 'tet-duong-lich', icon: '🎆', name: 'Tết Dương lịch', month: 1, day: 1 },
+    { id: 'quoc-te-phu-nu', icon: '🌷', name: 'Ngày Quốc tế Phụ nữ 8/3', month: 3, day: 8 },
+    { id: 'thanh-lap-doan', icon: '🚩', name: 'Ngày thành lập Đoàn 26/3', month: 3, day: 26 },
+    { id: 'giai-phong-mien-nam', icon: '🇻🇳', name: 'Ngày Giải phóng miền Nam 30/4', month: 4, day: 30 },
+    { id: 'quoc-te-lao-dong', icon: '🛠️', name: 'Ngày Quốc tế Lao động 1/5', month: 5, day: 1 },
+    { id: 'quoc-te-thieu-nhi', icon: '🎈', name: 'Ngày Quốc tế Thiếu nhi 1/6', month: 6, day: 1 },
+    { id: 'thuong-binh-liet-si', icon: '🕯️', name: 'Ngày Thương binh - Liệt sĩ 27/7', month: 7, day: 27 },
+    { id: 'cach-mang-thang-tam', icon: '🏛️', name: 'Ngày Cách mạng tháng Tám 19/8', month: 8, day: 19 },
+    { id: 'quoc-khanh', icon: '🎉', name: 'Quốc khánh 2/9', month: 9, day: 2 },
+    { id: 'phu-nu-viet-nam', icon: '💐', name: 'Ngày Phụ nữ Việt Nam 20/10', month: 10, day: 20 },
+    { id: 'nha-giao-viet-nam', icon: '📚', name: 'Ngày Nhà giáo Việt Nam 20/11', month: 11, day: 20 },
+    { id: 'quan-doi-nhan-dan', icon: '⭐', name: 'Ngày thành lập Quân đội nhân dân Việt Nam 22/12', month: 12, day: 22 },
+    { id: 'giang-sinh', icon: '🎄', name: 'Lễ Giáng sinh 24–25/12', month: 12, day: 25 }
+  ];
+
+  const TET_MUNG_1_BY_YEAR = {
+    2026: '2026-02-17',
+    2027: '2027-02-06',
+    2028: '2028-01-26',
+    2029: '2029-02-13'
+  };
+
+  const LUNAR_SOLAR_DATES = {
+    'gio-to-hung-vuong': {
+      icon: '🏯', name: 'Giỗ Tổ Hùng Vương',
+      datesByYear: { 2026: '2026-04-26', 2027: '2027-04-16', 2028: '2028-04-04', 2029: '2029-04-22' }
+    },
+    'tet-trung-thu': {
+      icon: '🏮', name: 'Tết Trung thu',
+      datesByYear: { 2026: '2026-09-25', 2027: '2027-09-15', 2028: '2028-10-03', 2029: '2029-09-22' }
+    }
+  };
+
+  const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const formatDateVN = (d) => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+  const diffDays = (target, base) => Math.round((startOfDay(target).getTime() - startOfDay(base).getTime()) / 86400000);
+
+  function buildTet7DaysEvents(nowDate) {
+    const todayStart = startOfDay(nowDate);
+    const items = [];
+    const years = Object.keys(TET_MUNG_1_BY_YEAR).map(Number).sort((a, b) => a - b);
+
+    for (const y of years) {
+      const [yy, mm, dd] = TET_MUNG_1_BY_YEAR[y].split('-').map(Number);
+      const mung7 = new Date(yy, mm - 1, dd + 6);
+      if (diffDays(mung7, todayStart) >= 0) {
+        for (let dayIdx = 0; dayIdx < 7; dayIdx++) {
+          const dObj = new Date(yy, mm - 1, dd + dayIdx);
+          const diff = diffDays(dObj, todayStart);
+          if (diff >= 0) {
+            items.push({
+              id: `tet-nguyen-dan-m${dayIdx + 1}-${y}`,
+              icon: '🧧',
+              name: `Tết Nguyên đán (Mùng ${dayIdx + 1} Tết)`,
+              dateObj: dObj,
+              daysLeft: diff,
+              status: diff === 0 ? 'Hôm nay' : '7 ngày Tết'
+            });
+          }
+        }
+        break;
+      }
+    }
+    return items;
+  }
+
+  function buildUpcomingEvents(nowDate) {
+    const todayStart = startOfDay(nowDate);
+    const currentYear = todayStart.getFullYear();
+    const computed = buildTet7DaysEvents(nowDate);
+
+    FIXED_SOLAR_EVENTS.forEach((ev) => {
+      let candidate = new Date(currentYear, ev.month - 1, ev.day);
+      let daysLeft = diffDays(candidate, todayStart);
+      if (daysLeft < 0) {
+        candidate = new Date(currentYear + 1, ev.month - 1, ev.day);
+        daysLeft = diffDays(candidate, todayStart);
+      }
+      computed.push({
+        id: ev.id, icon: ev.icon, name: ev.name,
+        dateObj: candidate, daysLeft,
+        status: daysLeft === 0 ? 'Hôm nay' : 'Sắp diễn ra'
+      });
+    });
+
+    Object.keys(LUNAR_SOLAR_DATES).forEach((key) => {
+      const entry = LUNAR_SOLAR_DATES[key];
+      const years = Object.keys(entry.datesByYear).map(Number).sort((a, b) => a - b);
+      for (const y of years) {
+        const [yy, mm, dd] = entry.datesByYear[y].split('-').map(Number);
+        const dObj = new Date(yy, mm - 1, dd);
+        const diff = diffDays(dObj, todayStart);
+        if (diff >= 0) {
+          computed.push({
+            id: key, icon: entry.icon, name: entry.name,
+            dateObj: dObj, daysLeft: diff,
+            status: diff === 0 ? 'Hôm nay' : 'Sắp diễn ra'
+          });
+          break;
+        }
+      }
+    });
+
+    return computed.sort((a, b) => a.daysLeft - b.daysLeft);
+  }
+
+  function renderEvents() {
+    const spotlightEl = $('#dqNextEventSpotlight');
+    const listEl = $('#dqEventsList');
+    if (!spotlightEl || !listEl) return;
+
+    const events = buildUpcomingEvents(new Date());
+    if (!events.length) return;
+
+    const nextEv = events[0];
+    const countdownText = nextEv.daysLeft === 0 ? 'Diễn ra hôm nay' : `Còn ${nextEv.daysLeft} ngày`;
+    const statusClass = nextEv.daysLeft === 0 ? 'dq-event-status is-today' : 'dq-event-status';
+
+    spotlightEl.innerHTML = `
+      <div>
+        <div class="dq-spotlight-label">Sự kiện tiếp theo gần nhất</div>
+        <div class="dq-spotlight-title">${nextEv.icon} ${nextEv.name} · ${formatDateVN(nextEv.dateObj)}</div>
+      </div>
+      <div class="dq-spotlight-meta">
+        <span class="dq-event-countdown">${countdownText}</span>
+        <span class="${statusClass}">${nextEv.status}</span>
+      </div>
+    `;
+
+    listEl.innerHTML = events.map((ev) => {
+      const labelDays = ev.daysLeft === 0 ? 'Hôm nay' : `Còn ${ev.daysLeft} ngày`;
+      const badgeCls = ev.daysLeft === 0 ? 'dq-event-status is-today' : 'dq-event-status';
+      return `
+        <div class="dq-event-item">
+          <div class="dq-event-main">
+            <div class="dq-event-name">${ev.icon} ${ev.name}</div>
+            <div class="dq-event-date">${formatDateVN(ev.dateObj)}</div>
+          </div>
+          <div class="dq-event-right">
+            <span class="dq-event-countdown">${labelDays}</span>
+            <span class="${badgeCls}">${ev.status}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const toggleEventsListBtn = $('#dqToggleEventsListBtn');
+  const eventsListEl = $('#dqEventsList');
+  function setEventsListCollapsed(collapsed) {
+    if (!toggleEventsListBtn || !eventsListEl) return;
+    eventsListEl.classList.toggle('collapsed', collapsed);
+    toggleEventsListBtn.setAttribute('aria-expanded', String(!collapsed));
+    toggleEventsListBtn.textContent = collapsed ? 'Mở rộng ▼' : 'Thu gọn ▲';
+  }
+  if (toggleEventsListBtn && eventsListEl) {
+    toggleEventsListBtn.addEventListener('click', () => {
+      const nextCollapsed = !eventsListEl.classList.contains('collapsed');
+      setEventsListCollapsed(nextCollapsed);
+    });
+  }
+
+  window.DQDecor = {
+    setLanterns: (val) => setEffectState('lanterns', val),
+    setLeaves: (val) => setEffectState('leaves', val),
+    setTet: (val) => setEffectState('tet', val),
+    setEventsCollapsed: (val) => setEventsListCollapsed(Boolean(val)),
+    refreshEvents: renderEvents
+  };
+
+  setEffectState('lanterns', true);
+  setEffectState('tet', true);
+  setEffectState('leaves', false);
+  setEventsListCollapsed(true);
+  renderEvents();
+
+  window.addEventListener('load', () => {
+    centerActiveTab(allTabs[0], false);
+    updateViewportHeight(0);
+    refreshTimeSlots();
+  });
+})();
 </script>
 </body>
 </html>
